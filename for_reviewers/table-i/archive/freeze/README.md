@@ -26,15 +26,7 @@ Each guide is the observed five-second-cell mean of site watts in its UTC hour m
 
 Use scheduler seeds 7, 17 and 27 in both bank arms. Use ordered channels fridge, washer, dryer and dishwasher, fixed priority, idle gaps, constant budget residual, unity load scales, 60 s export, and no household profile, weather, HVAC or PV. All four loads are bank driven. The same rules and random streams govern both scheduled arms. Under a finite budget the two waveforms can cause different curtailment, so later draws and starts can legitimately diverge. Keep ledger records and interpret the comparison as end-to-end under the same scheduler. [Bank and donor provenance](banks.json) · [Generator settings and score protocol](protocol.json)
 
-Example invocation from the pinned generator environment. Use each saved guide and each bank with separate output paths.
-
-~~~sh
-python -m synth_gen_tool.household \
-  --utility-csv "$guide" --timestamp-position start --utc-offset 0 \
-  --appliances 'fridge;washer;dryer;dishwasher' --priority fixed \
-  --routine idle --background constant --step-seconds 60 \
-  --waveforms "$bank" --seed "$seed" --event-ledger --output "$destination"
-~~~
+The [Table I replay wrapper](../../README.md) supplies the guides, banks, seeds, and output paths to the pinned scheduler.
 
 ## Outcomes
 
@@ -43,19 +35,12 @@ python -m synth_gen_tool.household \
 - **Switching and overlap.** Use only adjacent eligible minute positions with all four appliance references. An active state means strictly above 20 W for the fridge, 10 W for the washer, 100 W for the dryer and 10 W for the dishwasher. Report the rate with at least two active channels and the rate with at least two state changes in the same minute transition, overall and among transitions with any switch. Split coincident switches by same or mixed direction and by hour boundary. For mixed-direction crossings quantify cancellation as one minus the magnitude of the net change divided by the sum of absolute changes, over switching channels. Near-equal edges can be counted where their magnitudes differ by no more than 20% of the larger value or 25 W, whichever is greater. This is an edge-size proxy for ambiguity. Store the exact simulated event schedule for controlled tests of overlapping or similar events. The measured endpoint is coincident minute transitions.
 - **Reporting.** Keep the three home-weeks visible, average seeds within week and weeks within home, then equal-weight the two home means. Retain the observed counts and eligibility for every metric. Report all three arms on matched support. Preserve CLI recipes, bank and source hashes, manifest and output digests, event logs, case-by-seed metrics, and a verified reconstruction command.
 
-## Manuscript implications
+## Regenerate the guides and masks
 
-Keep the literature review centred on existing synthetic NILM datasets and generation systems. Condense general GAN background to the references and objectives used in this paper. The existing bank-driven replay, which reproduced 168 guide hours, 600 plotted minutes and reported dryer energy, belongs in the contributions as evidence that the waveform-and-scheduler pipeline can be audited. [Figure 3 replay](../../../fig3/README.md)
+The regular [Table I replay](../../README.md) uses the saved guides and masks. To regenerate those inputs independently, first complete the [shared setup](../../../README.md#set-up) and set `SMARTNIAL_ROOT` as in the [Table I instructions](../../../README.md#table-i). Run this optional command from `for_reviewers/` in the same shell.
 
-Describe the tool as a way to produce many labelled household scenarios with different appliance mixes, load settings, schedules and export cadences from 1 to 600 s. The simulator supplies ground truth for generated events. Controlled changes in timing and load shape let users test sensitivity to concurrent switching, cancellation and similar appliance responses. The measured two-home comparison assesses the fidelity of generated distributions under the same coarse meter evidence. A later training study can compare narrowly configured and diverse synthetic training sets of the same size on fixed measured test homes to establish whether variety improves NILM generalization.
-
-## Replay the freeze
-
-The acquisition manifest records the raw members and compressed byte ranges. The local extraction verified publisher CRCs and the freeze pins the SHA-256 of all ten native members. From the paper folder, regenerate the guides and masks to a fresh directory with pandas, NumPy and PyTables.
-
-~~~sh
-"$PYTHON" \
-  notes/matched-guide-freeze/freeze_guides.py \
-  --source "$SMARTNIALMETER_ROOT" \
-  --output "$CHECK_DIR"
-~~~
+```sh
+"$PYTHON" -B table-i/archive/freeze/freeze_guides.py \
+  --source "$SMARTNIAL_ROOT" \
+  --output "$WORK/table-i-freeze"
+```

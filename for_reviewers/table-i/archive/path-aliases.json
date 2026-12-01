@@ -1,13 +1,13 @@
 {
   "freeze/README.md": {
     "archived_sha256": "149e4fdc44e67ab9cbf92bac4147817ea8d1d93272766ebb161d33761a5ddc04",
-    "portable_sha256": "50e6f922bafd2c0d4cd1c7648e9dd4f315492c5ffb97f08704248f5fd4b3d091",
+    "portable_sha256": "bbaa508e5360c836a44a709a987f5a52b3bc1955740cde690c0ee6fcc6d30b60",
     "path_aliases": [
       "\"$PYTHON\"",
-      "\"$SMARTNIALMETER_ROOT\"",
-      "\"$CHECK_DIR\""
+      "\"$SMARTNIAL_ROOT\"",
+      "\"$WORK/table-i-freeze\""
     ],
-    "purpose": "Host path aliases and local documentation links made portable."
+    "purpose": "Reviewer instructions for the portable freeze command and links."
   },
   "freeze/protocol.json": {
     "archived_sha256": "69b4691e811f52750f1e9ef9df77e8a590e4df8e16d1d33becec3b6563586477",
@@ -33,7 +33,12 @@
   },
   "freeze/SHA256SUMS.txt": {
     "archived_sha256": "4de42b44ecfec258baa72796d460faffea08f9d71519842a7127dcb7b99581e0",
-    "portable_sha256": "d1ba81e7fa14b3b3ead22b13d4ed0aa1a76f6a30e71dd998464f9246fbc90d88",
-    "purpose": "Only the three path-relocated freeze file receipts updated."
+    "portable_sha256": "0be6e57209364f4ddfc8238f7459e7590f829a4bab19f1beb64a8046bdc1c209",
+    "purpose": "Portable checksums for the relocated freeze metadata and updated reviewer instructions."
+  },
+  "README.md": {
+    "archived_sha256": "5426b135364395194f52f30f3c0d319f073eaaae744defddafb094cf7a5fc0db",
+    "portable_sha256": "50941eaba68bf4a64218b9ec18eacbaa79886986e3a6b3ae26222a72082ee6bf",
+    "purpose": "Reviewer instructions point to the path-aware replay wrapper."
   }
 }

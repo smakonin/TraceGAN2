@@ -5,16 +5,16 @@ Table I compares the deployed HLST waveform bank, a flat hourly guide, and the s
 ## Inputs and environment
 
 - Use the extracted generator source at commit `ac27dc0f1f2dfa4bb3c230ab0528d43ded3ef632` from the package. The replay checks all five generator files against their frozen hashes.
-- The shared HLST bank is `inputs/banks/revised-7.npz` relative to the package root. Rebuild the empirical bank with 128 unmarked R1Hz fitting windows per appliance from the published `power.csv`. Use the [final processed release](https://doi.org/10.7910/DVN/TCWUXE). The [package command](../README.md#table-i) preserves the exact donor windows and byte-level SHA-256. Pass the resulting NPZ with `--empirical-bank`. The frozen donor identities and marker check are in [archive/provenance](archive/provenance/).
-- Obtain the unprocessed SmartNIALMeter `raw.7z` from [Zenodo version 1](https://doi.org/10.5281/zenodo.10875988) under the publisher's terms. Extract the ten named files in [source-members.csv](archive/freeze/source-members.csv) to a directory that contains `raw/building_06` and `raw/building_19`, retaining the archive member names. Use the raw files, since the publisher's preprocessed files can fill source gaps. The launcher reads and verifies all ten raw HDF5 files by SHA-256. They are acquired separately from this package.
+- The shared HLST bank is `inputs/banks/revised-7.npz` relative to the package root. Rebuild the empirical bank with 128 unmarked R1Hz fitting windows per appliance from `power.csv`. Extract it from `power.csv.zip` in the [final processed release](https://doi.org/10.7910/DVN/TCWUXE). The [package command](../README.md#table-i) preserves the exact donor windows and byte-level SHA-256. Pass the resulting NPZ with `--empirical-bank`. The frozen donor identities and marker check are in [archive/provenance](archive/provenance/).
+- Obtain the unprocessed SmartNIALMeter `raw.7z` from [Zenodo version 1](https://doi.org/10.5281/zenodo.10875988) under the publisher's terms. Use a 7z-compatible extractor to extract the ten named files in [source-members.csv](archive/freeze/source-members.csv) to a directory that contains `raw/building_06` and `raw/building_19`, retaining the archive member names. Use the raw files, since the publisher's preprocessed files can fill source gaps. The launcher reads and verifies all ten raw HDF5 files by SHA-256. They are acquired separately from this package.
 - Use Python 3.12.14 with NumPy 2.5.4, pandas 2.2.3, PyTables 3.11.1, and Matplotlib 3.11.2. The [archived environment](archive/environment.txt) records the full environment used. The archived launch script also requires `shasum`. PDF appearances can vary with fonts and platform.
 
 ## Run and verify
 
-From the package root, use the Python executable for the pinned environment and a new output path. No network access is needed once the source files and banks are available.
+Complete the [shared setup](../README.md#set-up), then set `SMARTNIAL_ROOT` and rebuild `MEASURED_REUSE_NPZ` using the [Table I instructions](../README.md#table-i). From `for_reviewers/` in the same shell, run the wrapper with a fresh output directory. No network access is needed once the source files and banks are available.
 
 ```sh
-"$PYTHON" table-i/run_table_i.py \
+"$PYTHON" -B table-i/run_table_i.py \
   --generator-tree "$TRACEGAN_SOURCE" \
   --smartnialmeter-root "$SMARTNIAL_ROOT" \
   --empirical-bank "$MEASURED_REUSE_NPZ" \

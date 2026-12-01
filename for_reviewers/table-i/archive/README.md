@@ -1,6 +1,6 @@
 # Independent-home matched hourly guides
 
-The frozen design, source fingerprints, masks and guide files are under freeze/. Reproduce in the Table V pinned environment with python generate.py followed by python score.py. The generator script verifies the freeze, native data, generator and bank hashes before execution. commands.sh preserves the 18 exact invocations. Each scheduled run has its CSV, manifest, event ledger and diagnostic plots. Each case has its aggregate-only flat CSV.
+This directory contains the [frozen protocol and inputs](freeze/README.md), score tables, and archived receipts. Follow the [Table I replay instructions](../README.md) to run the wrapper, which resolves the archived driver paths and verifies the native inputs, runtime, and banks. It writes the 18 invocations to `commands.sh` in the run directory, together with the scheduled traces, manifests, event ledgers, diagnostic PDFs, and flat-guide traces.
 
 | Case | Eligible hours | Flat guide MAE (W) | HLST MAE (W) | Measured reuse MAE (W) |
 |---|---:|---:|---:|---:|

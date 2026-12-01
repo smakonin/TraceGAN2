@@ -18,9 +18,9 @@
   },
   "manuscript_files_scope": "Archived manuscript fingerprint inventory recorded with the original replay package.",
   "current_draft_files_sha256": {
-    "main.pdf": "995b79c36f82d153044899d4fecebf218f2a9e472b4726afad22de8f87ad8818",
-    "main.tex": "25e4939afc1d9a27495baae6aca99134f2e264dcfc03415498156157ed0bf249",
+    "main.pdf": "889494b63a734290ab5bae2a8093e0efc31c4fee731faa46b02d13bf18fec994",
+    "main.tex": "6b46c996c544ad1d6d7094c4032ebced0c092c7a0ab44e7b5f25f6097bd5ce6d",
     "references/related-work.bib": "c4dc63f078339fafb1de2cf9a07d5523c5e481c7a70de238938f66af29bc9ae7"
   },
-  "current_draft_scope": "Draft checked when staging this package. The current Figure 3 data table matches the archived figure values."
+  "current_draft_scope": "The current 10-page manuscript and bibliography. The Figure 3 data table matches the archived figure values."
 }
