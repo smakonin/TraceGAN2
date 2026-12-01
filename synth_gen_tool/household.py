@@ -446,7 +446,7 @@ def generate(args):
     bank = {}
     if (set(names) - args.cycles.keys()).intersection(APPLIANCES):
         if not args.waveforms.is_file():
-            raise ValueError("Supply a New GAN waveform bank with --waveforms.")
+            raise ValueError("Supply a TraceGAN2 waveform bank with --waveforms.")
         with np.load(args.waveforms, allow_pickle=False) as data:
             watts = data["watts"][:, 0]
             bank = {n: np.maximum(watts[data["labels"] == APPLIANCES.index(n)], 0)

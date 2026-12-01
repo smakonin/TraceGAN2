@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New GAN walkthrough | TraceGAN HLST</title>
+<title>TraceGAN2 walkthrough | TraceGAN HLST</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="User guide">
 <a href="index.html">TraceGAN HLST guide</a>
 <a href="quickstart.html">Generate your first day</a>
-<a href="new-gan.html" aria-current="page">New GAN walkthrough</a>
+<a href="new-gan.html" aria-current="page">TraceGAN2 walkthrough</a>
 <a href="inputs.html">Meter and weather inputs</a>
 <a href="replay.html">JSON replay and variants</a>
 <a href="parameters.html">Input parameter reference</a>
@@ -21,11 +21,11 @@
 <a href="validation.html">Validation and interpretation</a>
 </nav>
 <main>
-<h1>New GAN walkthrough</h1>
-<p class="lead">Train New GAN, export its appliance waveform bank, and use that bank to generate a day of household traces with TraceGAN HLST.</p>
+<h1>TraceGAN2 walkthrough</h1>
+<p class="lead">Train TraceGAN2, export its appliance waveform bank, and use that bank to generate a day of household traces with TraceGAN HLST.</p>
 <h2>Run the complete example</h2>
 <p>Open Terminal in the root of your updated <code>TraceGAN2</code> checkout. The block installs the package and uses Python 3.12 to create an environment if needed. The <a href="quickstart.html">quick-start</a> shows how to clone the repository.</p>
-<p>The example uses CPU by default. Change <code>device=cpu</code> to <code>device=mps</code> for Apple Metal or <code>device=cuda</code> for an NVIDIA GPU when PyTorch supports that device. This setting applies to both New GAN commands.</p>
+<p>The example uses CPU by default. Change <code>device=cpu</code> to <code>device=mps</code> for Apple Metal or <code>device=cuda</code> for an NVIDIA GPU when PyTorch supports that device. This setting applies to both TraceGAN2 commands.</p>
 <p>The short training run uses artificial power windows to check the workflow and the bank format. Use measured appliance windows for research training.</p>
 <pre><code>(
   set -e
@@ -38,7 +38,7 @@
   python -m pip install -e ".[household]"
 
   mkdir -p runs
-  run_dir=$(mktemp -d runs/new-gan.XXXXXX)
+  run_dir=$(mktemp -d runs/tracegan2.XXXXXX)
 
   # Make four artificial training windows for each appliance.
   python - "$run_dir/example-windows.npz" &lt;&lt;'PYTHON'
@@ -53,11 +53,11 @@ for row, label in enumerate(labels):
 np.savez(sys.argv[1], watts=watts, labels=labels)
 PYTHON
 
-  tracegan2 train "$run_dir/example-windows.npz" "$run_dir/new-gan.pt" \
+  tracegan2 train "$run_dir/example-windows.npz" "$run_dir/tracegan2.pt" \
     --epochs-per-stage 2 --fade-epochs 2 --width 4 --latent-size 8 \
     --batch-size 8 --critic-steps 1 --seed 7 --device "$device"
 
-  tracegan2 export "$run_dir/new-gan.pt" "$run_dir/waveforms.npz" \
+  tracegan2 export "$run_dir/tracegan2.pt" "$run_dir/waveforms.npz" \
     --count-per-appliance 8 --seed 7 --device "$device"
 
   synth-gen-tool --feeling-lucky --waveforms "$run_dir/waveforms.npz" \
@@ -72,7 +72,7 @@ PYTHON
 <p>The waveform bank contains eight windows per appliance. The <code>household.manifest.json</code> file records which bank TraceGAN HLST used. Keep <code>waveforms.npz</code> beside the manifest for <a href="replay.html">replay</a>.</p>
 <h2>Train on measured windows</h2>
 <p>Provide a NumPy <code>.npz</code> file with preselected appliance windows sampled at 1&nbsp;Hz. Store active power in watts as <code>watts</code> with shape <code>(N, 2176)</code> or <code>(N, 1, 2176)</code>, and one integer in <code>labels</code> for each window. Include all four classes: 0 for refrigerator, 1 for clothes washer, 2 for clothes dryer, and 3 for dishwasher.</p>
-<p>Use your file in the <code>tracegan2 train</code> command. See the <a href="https://github.com/smakonin/TraceGAN2#train-and-export-new-gan">New GAN README</a> for training settings and the bank format.</p>
+<p>Use your file in the <code>tracegan2 train</code> command. See the <a href="https://github.com/smakonin/TraceGAN2#train-and-export-tracegan2">TraceGAN2 training reference</a> for training settings and the bank format.</p>
 </main>
 </div>
 </body>

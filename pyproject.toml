@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tracegan-v2"
 version = "2.0.0.dev0"
-description = "TraceGAN v2 with New GAN and the Household Load Synthesis Tool"
+description = "TraceGAN2 and the TraceGAN Household Load Synthesis Tool"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.24", "torch>=2.2"]
