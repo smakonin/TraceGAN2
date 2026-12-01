@@ -50,6 +50,13 @@ class ProgressiveModelTests(unittest.TestCase):
 
 class BankTests(unittest.TestCase):
     def test_cpu_fit_and_repeatable_hlst_export(self):
+        self.check_fit_and_repeatable_hlst_export(torch.device("cpu"))
+
+    @unittest.skipUnless(torch.backends.mps.is_available(), "Apple Metal is unavailable")
+    def test_mps_fit_and_repeatable_hlst_export(self):
+        self.check_fit_and_repeatable_hlst_export(torch.device("mps"))
+
+    def check_fit_and_repeatable_hlst_export(self, device):
         with TemporaryDirectory() as directory:
             base = Path(directory)
             source, checkpoint = base / "input.npz", base / "checkpoint.pt"
@@ -63,7 +70,6 @@ class BankTests(unittest.TestCase):
             settings = TrainingConfig(
                 epochs_per_stage=2, fade_epochs=2, batch_size=4, critic_steps=1, max_shift=20
             )
-            device = torch.device("cpu")
             train(source, checkpoint, model, settings, device)
             for bank in (first, second):
                 export(checkpoint, bank, 3, 17, device)

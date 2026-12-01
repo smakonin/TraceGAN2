@@ -32,7 +32,16 @@ def export(
         raise ValueError("Checkpoint does not match the HLST window size and class count.")
     generator = Generator(config).to(device).eval()
     generator.load_state_dict(payload["generator"])
-    rng = torch.Generator(device=device).manual_seed(seed)
+    noise_device = device
+    try:
+        rng = torch.Generator(device=noise_device)
+    except RuntimeError:
+        if device.type != "mps":
+            raise
+        # Older PyTorch builds lack per-device MPS generators.
+        noise_device = torch.device("cpu")
+        rng = torch.Generator(device=noise_device)
+    rng.manual_seed(seed)
     watts = np.empty((config.classes * count_per_appliance, 1, WINDOW_SIZE), dtype=np.float32)
     labels = np.repeat(np.arange(config.classes, dtype=np.int64), count_per_appliance)
 
@@ -42,7 +51,9 @@ def export(
         limit = count_per_appliance * 100
         while accepted < count_per_appliance and attempts < limit:
             batch = min(32, count_per_appliance - accepted, limit - attempts)
-            latent = torch.randn(batch, config.latent_size, generator=rng, device=device)
+            latent = torch.randn(
+                batch, config.latent_size, generator=rng, device=noise_device
+            ).to(device)
             condition = torch.full((batch,), label, dtype=torch.long, device=device)
             candidates = generator(latent, condition, config.stages - 1)
             candidates = candidates * payload["scale_watts"] + payload["mean_watts"]

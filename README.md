@@ -8,7 +8,7 @@ See the [original TraceGAN repository](https://github.com/smakonin/TraceGAN) and
 
 ## Train and export New GAN
 
-Install the package in a Python 3.11+ environment to make the `tracegan2` command available. Run the installation again after updating an existing checkout.
+Install the package in a Python 3.11+ environment to make the `tracegan2` command available. Run the installation again after updating an existing checkout. [New GAN walkthrough](https://makonin.com/TraceGAN2/new-gan.html)
 
 ```sh
 python -m pip install -e .
@@ -28,7 +28,7 @@ tracegan2 train measured-windows.npz direct-gan.pt
 tracegan2 export direct-gan.pt hlst-waveforms.npz --count-per-appliance 128 --seed 7
 ```
 
-The default training schedule is 2,000 epochs at each of six resolutions, including 1,000 fade epochs after each resolution change. Select CUDA with `--device cuda` if available. For a pipeline check, use `--epochs-per-stage 2 --fade-epochs 2 --width 4 --latent-size 8 --critic-steps 1`. A shortened run only checks execution and format compatibility.
+The default training schedule is 2,000 epochs at each of six resolutions, including 1,000 fade epochs after each resolution change. For training and export, use `--device cpu` (the default), `--device mps` for Apple Metal, or `--device cuda` for an NVIDIA GPU. Select a specific NVIDIA GPU with a CUDA index such as `--device cuda:0`. For a pipeline check, use `--epochs-per-stage 2 --fade-epochs 2 --width 4 --latent-size 8 --critic-steps 1`. A shortened run only checks execution and format compatibility.
 
 The exported NPZ contains `watts` as float32 with shape `(N, 1, 2176)`, `labels` as int64 and `sample_ids` as unique Unicode strings, both of shape `(N,)`. The exporter converts the normalized predictions back to watts and clips negative readings at zero. Use `--min-active-wh` for optional rejection of windows with insufficient energy above their mean plus half a standard deviation. Choose this threshold for the sampling rate and appliances in the training data.
 

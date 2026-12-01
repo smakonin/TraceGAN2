@@ -11,6 +11,23 @@ from .models import ModelConfig
 from .training import TrainingConfig, train
 
 
+DEVICE_HELP = "cpu, mps (Apple Metal), or an available CUDA device, such as cuda:0"
+
+
+def checked_device(name: str) -> torch.device:
+    device = torch.device(name)
+    if device.type not in ("cpu", "cuda", "mps"):
+        raise ValueError(f"Choose {DEVICE_HELP}.")
+    if device.type == "cuda" and (
+        not torch.cuda.is_available()
+        or (device.index is not None and device.index >= torch.cuda.device_count())
+    ):
+        raise ValueError(f"CUDA device {device} is unavailable.")
+    if device.type == "mps" and not torch.backends.mps.is_available():
+        raise ValueError("Apple Metal (MPS) is unavailable in this PyTorch environment.")
+    return device
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -26,7 +43,7 @@ def main() -> None:
     fit.add_argument("--width", type=int, default=50)
     fit.add_argument("--latent-size", type=int, default=200)
     fit.add_argument("--seed", type=int, default=7)
-    fit.add_argument("--device", default="cpu", help="cpu or a CUDA device, such as cuda:0")
+    fit.add_argument("--device", default="cpu", help=DEVICE_HELP)
 
     sample = commands.add_parser("export", help="generate a waveform-bank NPZ for HLST")
     sample.add_argument("checkpoint", type=Path)
@@ -34,13 +51,11 @@ def main() -> None:
     sample.add_argument("--count-per-appliance", type=int, default=128)
     sample.add_argument("--min-active-wh", type=float, default=0.0, help="optional rejection threshold")
     sample.add_argument("--seed", type=int, default=7)
-    sample.add_argument("--device", default="cpu", help="cpu or a CUDA device, such as cuda:0")
+    sample.add_argument("--device", default="cpu", help=DEVICE_HELP)
 
     args = parser.parse_args()
     try:
-        device = torch.device(args.device)
-        if device.type not in ("cpu", "cuda") or (device.type == "cuda" and not torch.cuda.is_available()):
-            raise ValueError("Choose CPU or an available CUDA device.")
+        device = checked_device(args.device)
         if args.command == "train":
             if args.windows.resolve() == args.checkpoint.resolve():
                 raise ValueError("The checkpoint must have a different path from the training data.")
