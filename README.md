@@ -8,7 +8,7 @@ See the [original TraceGAN repository](https://github.com/smakonin/TraceGAN) and
 
 ## Train and export New GAN
 
-Create a Python 3.11+ environment and install the package.
+Install the package in a Python 3.11+ environment to make the `tracegan2` command available. Run the installation again after updating an existing checkout.
 
 ```sh
 python -m pip install -e .
@@ -24,8 +24,8 @@ Provide an NPZ with two arrays. Use measured training windows sampled at 1 Hz, i
 | 3 | Dishwasher (`dishwasher`) |
 
 ```sh
-tracegan-paper train measured-windows.npz direct-gan.pt
-tracegan-paper export direct-gan.pt hlst-waveforms.npz --count-per-appliance 128 --seed 7
+tracegan2 train measured-windows.npz direct-gan.pt
+tracegan2 export direct-gan.pt hlst-waveforms.npz --count-per-appliance 128 --seed 7
 ```
 
 The default training schedule is 2,000 epochs at each of six resolutions, including 1,000 fade epochs after each resolution change. Select CUDA with `--device cuda` if available. For a pipeline check, use `--epochs-per-stage 2 --fade-epochs 2 --width 4 --latent-size 8 --critic-steps 1`. A shortened run only checks execution and format compatibility.

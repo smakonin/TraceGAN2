@@ -16,7 +16,7 @@ nilmtk-export = ["tables>=3.10"]
 
 [project.scripts]
 synth-gen-tool = "synth_gen_tool.household:main"
-tracegan-paper = "tracegan_pytorch.__main__:main"
+tracegan2 = "tracegan_pytorch.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["tracegan_pytorch*", "synth_gen_tool*"]
