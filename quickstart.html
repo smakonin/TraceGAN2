@@ -1,16 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generate your first day | TraceGAN HLST</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">TraceGAN HLST</a> / Documentation</header><div class="layout"><nav aria-label="User guide"><a href="index.html">TraceGAN HLST guide</a><a href="quickstart.html" aria-current="page">Generate your first day</a><a href="inputs.html">Meter and weather inputs</a><a href="replay.html">JSON replay and variants</a><a href="parameters.html">Input parameter reference</a><a href="models.html">Appliance and weather models</a><a href="outputs.html">Output formats and energy checks</a><a href="validation.html">Validation and interpretation</a></nav><main><h1>Generate your first day</h1><p>Open Terminal and run the installation commands below. They take you into the <code>TraceGAN2</code> folder and activate the Python environment. Run the rest of this guide in that same folder with the environment active. The heating and PV example runs without appliance weights.</p><h2>Install TraceGAN HLST</h2><p>The clone command requires access to the TraceGAN2 repository. Use Python 3.12 or newer.</p><pre><code>git clone https://github.com/smakonin/TraceGAN2.git
-cd TraceGAN2
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e &quot;.[household]&quot;</code></pre><h2>Run the supplied recipe</h2><p>Download <a download href="examples/solar-heating.json">solar-heating.json</a> into the <code>TraceGAN2</code> folder, or copy the bundled recipe with the first command below. The recipe selects a 24-hour synthetic scenario, seed 7, and a fixed UTC offset of −8 hours.</p><pre><code>cp docs/pages/examples/solar-heating.json solar-heating.json
-synth-gen-tool --from-manifest solar-heating.json --output runs/day.csv</code></pre><p>TraceGAN HLST creates the <code>runs/</code> folder and writes these files:</p><ul><li><code>runs/day.csv</code> contains 1,440 one-minute rows for mains, heating, PV, and background.</li><li><code>runs/day.manifest.json</code> records the inputs and CSV hash for replay.</li><li><code>runs/day.traces.pdf</code> shows the time-series traces.</li><li><code>runs/day.pdf</code> shows the power distributions.</li></ul><h2 id="replay">Replay the same day</h2><p>After the first run finishes, enter this command in Terminal from the same <code>TraceGAN2</code> folder. It reads the <code>runs/day.manifest.json</code> file created above:</p><pre><code>synth-gen-tool --from-manifest runs/day.manifest.json --output runs/replay.csv</code></pre><p>The command writes <code>runs/replay.csv</code> and matching reports in <code>runs/</code>. TraceGAN HLST compares the new CSV with the SHA-256 hash saved in the original manifest. See <a href="replay.html">JSON replay and variants</a> to change the scenario.</p><h2>Verify a seed-only variant</h2><p>Run this from the same working directory. It edits only the seed, preserving the timeline and equipment.</p><pre><code>python - &lt;&lt;'PY'
-import json
-from pathlib import Path
-config = json.loads(Path("runs/day.manifest.json").read_text())["generation_config"]
-config["seed"] = 27
-Path("variant.json").write_text(json.dumps({"schema_version": 2, "generation_config": config}))
-PY
-synth-gen-tool --from-manifest variant.json --output runs/variant.csv
-synth-gen-tool --from-manifest runs/variant.manifest.json --output runs/variant-replay.csv
-cmp runs/day.csv runs/replay.csv
-cmp runs/variant.csv runs/variant-replay.csv</code></pre><p>Both comparisons should finish silently on macOS or Linux. The seed-27 variant should have a different CSV digest from seed 7. In a fresh Python 3.12.14 environment both replays were byte-identical to their respective originals. Both seeds produced 1,440 rows on the same timeline; 947 PV readings changed.</p><p><a href="parameters.html">Browse all input parameters and defaults →</a></p></main></div></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generate your first day | TraceGAN HLST</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">TraceGAN HLST</a> / Documentation</header><div class="layout"><nav aria-label="User guide"><a href="index.html">TraceGAN HLST guide</a><a href="quickstart.html" aria-current="page">Generate your first day</a><a href="inputs.html">Meter and weather inputs</a><a href="replay.html">JSON replay and variants</a><a href="parameters.html">Input parameter reference</a><a href="models.html">Appliance and weather models</a><a href="outputs.html">Output formats and energy checks</a><a href="validation.html">Validation and interpretation</a></nav><main>
+<h1>Generate your first day</h1>
+<p>Open Terminal on macOS or Linux in the parent folder where you want the <code>TraceGAN2</code> checkout. You need Git, access to the repository, and Python available as <code>python3.12</code>.</p>
+<h2 id="replay">Set up, generate, and replay</h2>
+<p>Copy and paste the entire block into Terminal. It uses the <a href="examples/solar-heating.json" download>bundled heating and solar recipe</a>, which runs without appliance weights.</p>
+<pre><code>(
+  set -e
+  git clone https://github.com/smakonin/TraceGAN2.git
+  cd TraceGAN2
+  python3.12 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install -e ".[household]"
+
+  synth-gen-tool --from-manifest docs/pages/examples/solar-heating.json --output runs/day.csv
+  synth-gen-tool --from-manifest runs/day.manifest.json --output runs/replay.csv
+  cmp runs/day.csv runs/replay.csv
+  printf '%s\n' 'The original and replay CSVs match byte for byte.'
+)</code></pre>
+<h2>Find the outputs</h2>
+<p>Look in <code>TraceGAN2/runs/</code> from the folder where you started. The first run writes four files.</p>
+<ul>
+<li><code>day.csv</code> contains 1,440 one-minute rows for mains, heating, PV, and background.</li>
+<li><code>day.manifest.json</code> records the inputs and CSV hash used for replay.</li>
+<li><code>day.traces.pdf</code> shows the time-series traces.</li>
+<li><code>day.pdf</code> shows the power distributions.</li>
+</ul>
+<p>The replay reads <code>day.manifest.json</code> and writes <code>replay.csv</code> and its companion files in the same folder. The last command prints a confirmation if the two CSVs are byte-identical.</p>
+<p><a href="replay.html">Replay variants</a> · <a href="parameters.html">Input parameters and defaults</a></p>
+</main></div></body></html>
