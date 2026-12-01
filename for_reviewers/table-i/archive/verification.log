@@ -1,0 +1,17 @@
+README.md: OK
+archive-source.json: OK
+banks.json: OK
+coverage-screen.csv: OK
+freeze_guides.py: OK
+protocol.json: OK
+snm-06-20180702/hour-support.csv: OK
+snm-06-20180702/hourly-guide.csv: OK
+snm-06-20180702/minute-masks.csv: OK
+snm-06-20180820/hour-support.csv: OK
+snm-06-20180820/hourly-guide.csv: OK
+snm-06-20180820/minute-masks.csv: OK
+snm-19-20200525/hour-support.csv: OK
+snm-19-20200525/hourly-guide.csv: OK
+snm-19-20200525/minute-masks.csv: OK
+source-members.csv: OK
+test-cases.csv: OK

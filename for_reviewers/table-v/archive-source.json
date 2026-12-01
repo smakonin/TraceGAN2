@@ -1,0 +1,125 @@
+{
+  "dataset_doi": "10.5281/zenodo.10875988",
+  "publication_doi": "10.1016/j.dib.2024.110854",
+  "archive": "raw.7z",
+  "source_url": "https://zenodo.org/records/10875988/files/raw.7z?download=1",
+  "archive_bytes": 10145347548,
+  "publisher_md5": "b56e7777a74569fa197d8ec8fc83750c",
+  "publisher_md5_verified_in_this_partial_retrieval": false,
+  "first_32_bytes_sha256": "370557490ff94c7008c8530ab65d2b567c02d82997479fca4a4d6353427c5f84",
+  "last_262144_bytes_sha256": "a373b0a24facbc9c336762157fd1be3d30f12f736e2a4f27c9b82f28a03e4c6b",
+  "blocks": [
+    {
+      "block": 2,
+      "start_inclusive": 1436483615,
+      "end_exclusive": 2296067141
+    },
+    {
+      "block": 3,
+      "start_inclusive": 2296067141,
+      "end_exclusive": 3055613509
+    },
+    {
+      "block": 4,
+      "start_inclusive": 3055613509,
+      "end_exclusive": 4010590997
+    },
+    {
+      "block": 5,
+      "start_inclusive": 4010590997,
+      "end_exclusive": 4818959277
+    }
+  ],
+  "members": [
+    {
+      "archive_member": "raw/building_03/cii-adapter.h5",
+      "bytes": 218353481,
+      "crc32": "236d7d62",
+      "solid_block": 2
+    },
+    {
+      "archive_member": "raw/building_03/dishwasher.h5",
+      "bytes": 204320363,
+      "crc32": "2410386f",
+      "solid_block": 2
+    },
+    {
+      "archive_member": "raw/building_03/fridge.h5",
+      "bytes": 95671945,
+      "crc32": "452b8efe",
+      "solid_block": 2
+    },
+    {
+      "archive_member": "raw/building_03/tumble_dryer.h5",
+      "bytes": 204352718,
+      "crc32": "3aa68bb0",
+      "solid_block": 3
+    },
+    {
+      "archive_member": "raw/building_03/washing_machine.h5",
+      "bytes": 204321086,
+      "crc32": "54536554",
+      "solid_block": 3
+    },
+    {
+      "archive_member": "raw/building_04/cii-adapter.h5",
+      "bytes": 1164620112,
+      "crc32": "66792651",
+      "solid_block": 3
+    },
+    {
+      "archive_member": "raw/building_04/dishwasher.h5",
+      "bytes": 350580565,
+      "crc32": "f546085a",
+      "solid_block": 3
+    },
+    {
+      "archive_member": "raw/building_04/fridge.h5",
+      "bytes": 374236379,
+      "crc32": "9ab96bed",
+      "solid_block": 4
+    },
+    {
+      "archive_member": "raw/building_04/tumble_dryer.h5",
+      "bytes": 350467540,
+      "crc32": "614fef45",
+      "solid_block": 4
+    },
+    {
+      "archive_member": "raw/building_04/washing_machine.h5",
+      "bytes": 349812269,
+      "crc32": "ae28b387",
+      "solid_block": 4
+    },
+    {
+      "archive_member": "raw/building_05/cii-adapter.h5",
+      "bytes": 1377492358,
+      "crc32": "a16ac33d",
+      "solid_block": 4
+    },
+    {
+      "archive_member": "raw/building_05/dishwasher.h5",
+      "bytes": 410895898,
+      "crc32": "fc6ebc30",
+      "solid_block": 4
+    },
+    {
+      "archive_member": "raw/building_05/fridge.h5",
+      "bytes": 437614257,
+      "crc32": "4dc34d68",
+      "solid_block": 5
+    },
+    {
+      "archive_member": "raw/building_05/tumble_dryer.h5",
+      "bytes": 468784063,
+      "crc32": "1485c69d",
+      "solid_block": 5
+    },
+    {
+      "archive_member": "raw/building_05/washing_machine.h5",
+      "bytes": 465989823,
+      "crc32": "01213fb2",
+      "solid_block": 5
+    }
+  ]
+}

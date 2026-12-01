@@ -1,0 +1,39 @@
+{
+  "frozen_original": {
+    "generator_commit": "ac27dc0f1f2dfa4bb3c230ab0528d43ded3ef632",
+    "original_study_source_sha256": {
+      "scripts/paired_fridge_study.py": "c7ed1a21ad7c9ca7708e277f141cd94e810daa76f1bc95b4009c4501b95bacc6",
+      "scripts/prepare_enertalk_train_validation.py": "bb0d13bb4cce023a351da05bac0cab0bc159a529758b0e09bcd83abe24f9621d",
+      "frozen mask reader": "29b4f860e0ea2c7cf648dd09b5528b5f9616024114e18cce56c19bb6c2e5b5e3"
+    }
+  },
+  "independently_replayed_staged_companion": {
+    "checkout_commit": "7b6057fcd25a159d280d56625b8dd90367f517bd",
+    "source_sha256": {
+      "study.py": "d279ca75db3e5f170121a44c84192b03ce8312bc0d899db6ec2be7b608e7b8b3",
+      "prepare_inputs.py": "3fa81e3ad27996a94ee0fa33ffeb0c380c455e49a2e3f2c459c3a4c24068e865",
+      "audit_smartnial.py": "29b4f860e0ea2c7cf648dd09b5528b5f9616024114e18cce56c19bb6c2e5b5e3",
+      "table.py": "c69a5045822278d7d3221b1a391ae65877b0e4175b4aff6bb322923a9132d023",
+      "expected.csv": "04eaf6a5ca910539dcb2c4116895d443b01f3555c0e5e49a7a6d54c85911bb14",
+      "implementation.json": "0a24da2c15563e81e3d5fcac6c403c814bedeb9a8042cca7b1b9d2b7b30edd65",
+      "scoring-protocol.json": "79a488ba262bdeb2e8d2295608c02cff46fa12d4e971eb4ff6fae67683324563",
+      "enertalk-members.json": "c5d22ab7563990699465b8f69ffb41b4df5be25d5d972c54c631170b0a0534ad",
+      "enertalk-development-inputs.json": "bb1f24fdcafcc5a48608eb2f415ef38a94ed1a3cc34f4b972c1a57c8c563e9cf",
+      "source-members.csv": "7a00d1aa87d5ab940cfc6a971b8ae868ffa256feaf12169b8649eb34ec173337",
+      "test-cases.csv": "712692ba2c3da4768e97b80adbafc4b7d22d411ec76ce1869203c90b3b6f2ec4",
+      "profile.json": "fa76034110990a00746df5f96d4fc7f16012ea6866c0f53d368ef84d98b463d2",
+      "requirements-macos-arm64-py312.txt": "da69e44bdd25fb3f08b3f4701e97c180feb2c38a3f728f505a4a578825fd0452"
+    }
+  },
+  "reviewer_bundle": {
+    "entrypoints_sha256": {
+      "run.sh": "e923252f2980845683fa74d6f4c75aadc9bc549f9b53e5367c3d3bfd346eaf17",
+      "study.py": "c039090828b43991c0e6d8c462a7f4c89b47bf732559d7dd82ad175b06cfaf08",
+      "prepare_inputs.py": "3fa81e3ad27996a94ee0fa33ffeb0c380c455e49a2e3f2c459c3a4c24068e865",
+      "audit_smartnial.py": "29b4f860e0ea2c7cf648dd09b5528b5f9616024114e18cce56c19bb6c2e5b5e3",
+      "verify_outputs.py": "78369def4d27fc83f1ad7f97d39793dfe17afdb1d8d9955c23f59de38d06d543",
+      "table.py": "c69a5045822278d7d3221b1a391ae65877b0e4175b4aff6bb322923a9132d023"
+    },
+    "shared_bank_sha256": "0985b4b7e100e83d1098d0833c25808cea8365f040c840de6319af87160c66d0"
+  }
+}

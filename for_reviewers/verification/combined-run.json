@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "platform": "macOS arm64, CPython 3.12.14, CPU",
+  "source_commit": "ac27dc0f1f2dfa4bb3c230ab0528d43ded3ef632",
+  "runtime_archive_sha256": "0b8fc3e5c87bc6f1f38ebd56d1dfbe573772959784a254cb78a9df7755d71895",
+  "shared_bank_sha256": "0985b4b7e100e83d1098d0833c25808cea8365f040c840de6319af87160c66d0",
+  "reconstructed_measured_bank_sha256": "3b47ef2da42abf54516b773d282bd77bbfb890e73e304bef20aa412a3dec8bfa",
+  "figure_3": {
+    "exact_csv_and_event_ledger": true,
+    "exact_diagnostic_pdfs_on_verified_platform": true,
+    "hourly_guide_totals": 168,
+    "plotted_minutes": 600,
+    "exact_plot_source_checked": true,
+    "weekly_dryer_kwh": 1.209711229899393,
+    "receipt": "verification/fig3-fresh-replay.json"
+  },
+  "table_i": {
+    "independent_homes": 2,
+    "weeks": 3,
+    "byte_identical_csvs": {
+      "scheduled_csv": 18,
+      "event_csv": 18,
+      "flat_csv": 3,
+      "scores_csv": 14
+    },
+    "matching_manifest_identities": 18,
+    "receipt": "table-i/evidence/verified-replay.json"
+  },
+  "table_v": {
+    "frozen_masks_regenerated_exactly": 3,
+    "byte_identical_archived_csvs": 6,
+    "table_numeric_check": "passed",
+    "receipt": "verification/table-v-fresh-checksums.json"
+  },
+  "runtime_scope": "Verified household generator and DAE only, with an empty package initializer for the DAE"
+}

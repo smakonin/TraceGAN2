@@ -1,0 +1,44 @@
+--- archive/generate.py
++++ run/generate.py
+@@ -1,18 +1,19 @@
+ from pathlib import Path
+-import csv, hashlib, json, subprocess, sys, shlex
++import csv, hashlib, json, os, subprocess, sys, shlex
+ from concurrent.futures import ThreadPoolExecutor
+ out=Path(__file__).resolve().parent
+ freeze=out/'freeze'
+ protocol=json.loads((freeze/'protocol.json').read_text())
+-root=Path(protocol['generator_worktree'])
++root=Path(os.environ['HLST_TABLE_I_GENERATOR'])
+ def verify(path, expected):
+     with path.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==expected,path
+ subprocess.run(['shasum','-a','256','-c','SHA256SUMS.txt'],cwd=freeze,check=True)
+ for path,sha in protocol['generator_file_sha256'].items(): verify(root/path,sha)
+-for row in csv.DictReader((freeze/'source-members.csv').open()): verify(Path(protocol['source_root'])/row['archive_member'],row['sha256'])
++for row in csv.DictReader((freeze/'source-members.csv').open()): verify(Path(os.environ['HLST_TABLE_I_SMARTNIALMETER'])/row['archive_member'],row['sha256'])
+ commands=[]
+ for arm,key in [('hlst','waveforms'),('measured_reuse','empirical_reuse')]:
+     bank=json.loads((freeze/'banks.json').read_text())[key]
++    bank['path'] = os.environ['HLST_TABLE_I_BANK_' + key.upper()]
+     verify(Path(bank['path']),bank['sha256'])
+     for row in csv.DictReader((freeze/'test-cases.csv').open()):
+         guide=freeze/row['guide_file']
+--- archive/score.py
++++ run/score.py
+@@ -1,6 +1,6 @@
+ """Score the locked matched-guide study. Run after generate.py."""
+ from pathlib import Path
+-import json, sys, itertools
++import json, os, sys, itertools
+ import numpy as np
+ import pandas as pd
+ out=Path(__file__).resolve().parent
+@@ -52,7 +52,7 @@
+     site=masks.site.to_numpy(bool)
+     ref=pd.DataFrame()
+     for c in ['site',*channels]:
+-        cells=reader.observed_cells(Path(p['source_root']),case.home,c,pd.Timestamp(case.start_utc))
++        cells=reader.observed_cells(Path(os.environ['HLST_TABLE_I_SMARTNIALMETER']),case.home,c,pd.Timestamp(case.start_utc))
+         counts=np.isfinite(cells).sum(1)
+         ref['mains' if c=='site' else c]=np.nansum(cells,axis=1)/np.where(counts,counts,np.nan)
+     flat=pd.DataFrame({'timestamp':times,'mains':np.repeat(guide.energy_kWh.to_numpy()*1000,60)})

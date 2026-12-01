@@ -1,0 +1,39 @@
+{
+  "freeze/README.md": {
+    "archived_sha256": "149e4fdc44e67ab9cbf92bac4147817ea8d1d93272766ebb161d33761a5ddc04",
+    "portable_sha256": "50e6f922bafd2c0d4cd1c7648e9dd4f315492c5ffb97f08704248f5fd4b3d091",
+    "path_aliases": [
+      "\"$PYTHON\"",
+      "\"$SMARTNIALMETER_ROOT\"",
+      "\"$CHECK_DIR\""
+    ],
+    "purpose": "Host path aliases and local documentation links made portable."
+  },
+  "freeze/protocol.json": {
+    "archived_sha256": "69b4691e811f52750f1e9ef9df77e8a590e4df8e16d1d33becec3b6563586477",
+    "portable_sha256": "d762410dd05968988edfd4183049c9805c3945142055643caffe19a6db3b1f04",
+    "path_aliases": [
+      "$SMARTNIALMETER_ROOT",
+      "$GENERATOR_TREE"
+    ]
+  },
+  "freeze/banks.json": {
+    "archived_sha256": "65aacd6731d46bc29ddd27b91d16208ec655be2d9a5e7495ffa2f7cb3900b322",
+    "portable_sha256": "e8fe731fa4ad9db8857fe6715becb767be5edd2cf813906d8eafc3bcff49c8cb",
+    "path_aliases": [
+      "$PACKAGE_ROOT/inputs/banks/revised-7.npz",
+      "$MEASURED_REUSE_NPZ",
+      "$TABLE_I/archive/provenance/window-starts.json",
+      "$TABLE_I/archive/provenance/marker-audit.json",
+      "$R1HZ_FIT_ARCHIVE/train-frdg.npz",
+      "$R1HZ_FIT_ARCHIVE/train-cwsh.npz",
+      "$R1HZ_FIT_ARCHIVE/train-dryr.npz",
+      "$R1HZ_FIT_ARCHIVE/train-dwsh.npz"
+    ]
+  },
+  "freeze/SHA256SUMS.txt": {
+    "archived_sha256": "4de42b44ecfec258baa72796d460faffea08f9d71519842a7127dcb7b99581e0",
+    "portable_sha256": "d1ba81e7fa14b3b3ead22b13d4ed0aa1a76f6a30e71dd998464f9246fbc90d88",
+    "purpose": "Only the three path-relocated freeze file receipts updated."
+  }
+}

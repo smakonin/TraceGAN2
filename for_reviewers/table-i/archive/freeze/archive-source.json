@@ -1,0 +1,90 @@
+{
+  "dataset_doi": "10.5281/zenodo.10875988",
+  "descriptor_doi": "10.1016/j.dib.2024.110854",
+  "archive": "raw.7z",
+  "url": "https://zenodo.org/records/10875988/files/raw.7z?download=1",
+  "archive_bytes": 10145347548,
+  "publisher_md5": "b56e7777a74569fa197d8ec8fc83750c",
+  "full_md5_verified_in_this_partial_retrieval": false,
+  "first_32_bytes_sha256": "370557490ff94c7008c8530ab65d2b567c02d82997479fca4a4d6353427c5f84",
+  "last_262144_bytes_sha256": "a373b0a24facbc9c336762157fd1be3d30f12f736e2a4f27c9b82f28a03e4c6b",
+  "blocks": [
+    {
+      "block": 6,
+      "start_inclusive": 4818959277,
+      "end_exclusive": 5609890352
+    },
+    {
+      "block": 7,
+      "start_inclusive": 5609890352,
+      "end_exclusive": 6231724178
+    },
+    {
+      "block": 11,
+      "start_inclusive": 9624780727,
+      "end_exclusive": 10145345168
+    }
+  ],
+  "members": [
+    {
+      "archive_member": "raw/building_06/cii-adapter.h5",
+      "bytes": 1238280212,
+      "crc32": "b0b56221",
+      "solid_block": 6
+    },
+    {
+      "archive_member": "raw/building_06/dishwasher.h5",
+      "bytes": 438585478,
+      "crc32": "c7ea7d56",
+      "solid_block": 6
+    },
+    {
+      "archive_member": "raw/building_06/fridge.h5",
+      "bytes": 439952517,
+      "crc32": "ec432274",
+      "solid_block": 6
+    },
+    {
+      "archive_member": "raw/building_06/tumble_dryer.h5",
+      "bytes": 437272889,
+      "crc32": "6f154f7e",
+      "solid_block": 6
+    },
+    {
+      "archive_member": "raw/building_06/washing_machine.h5",
+      "bytes": 948164050,
+      "crc32": "b6197124",
+      "solid_block": 7
+    },
+    {
+      "archive_member": "raw/building_19/cii-adapter.h5",
+      "bytes": 299270531,
+      "crc32": "96e30851",
+      "solid_block": 11
+    },
+    {
+      "archive_member": "raw/building_19/dishwasher.h5",
+      "bytes": 103516688,
+      "crc32": "a4b707b0",
+      "solid_block": 11
+    },
+    {
+      "archive_member": "raw/building_19/fridge.h5",
+      "bytes": 130615667,
+      "crc32": "9b28cdcc",
+      "solid_block": 11
+    },
+    {
+      "archive_member": "raw/building_19/tumble_dryer.h5",
+      "bytes": 131436040,
+      "crc32": "6368ef3b",
+      "solid_block": 11
+    },
+    {
+      "archive_member": "raw/building_19/washing_machine.h5",
+      "bytes": 131469464,
+      "crc32": "fbe7894b",
+      "solid_block": 11
+    }
+  ]
+}

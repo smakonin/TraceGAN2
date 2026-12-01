@@ -1,0 +1,238 @@
+{
+  "schema_version": 2,
+  "mode": "meter-guided synthetic",
+  "channels": [
+    "mains",
+    "fridge",
+    "washer",
+    "dryer",
+    "dishwasher",
+    "background"
+  ],
+  "unit": "W",
+  "pv_sign": "positive generation subtracted from mains",
+  "background_role": "synthetic unassigned demand",
+  "native_seconds": 1,
+  "export_seconds": 60,
+  "start": "2020-05-25 00:00:00+00:00",
+  "end_exclusive": "2020-06-01 00:00:00+00:00",
+  "timestamp_convention": "interval start",
+  "guide_seconds": 3600,
+  "terminal_seconds": 60,
+  "weather": "unused",
+  "event_summary": {
+    "fridge": {
+      "events": 229,
+      "complete": 228,
+      "curtailed": 0,
+      "horizon": 1,
+      "withheld": 0,
+      "proposed_kWh": 6.707507777777772,
+      "delivered_kWh": 6.707507777777772,
+      "lost_nonzero_seconds": 0,
+      "affected_intervals": 0,
+      "affected_fraction": 0.0,
+      "lost_kWh": 0.0,
+      "lost_fraction": 0.0
+    },
+    "dryer": {
+      "events": 6,
+      "complete": 6,
+      "curtailed": 0,
+      "horizon": 0,
+      "withheld": 0,
+      "proposed_kWh": 6.515093333333333,
+      "delivered_kWh": 6.515093333333333,
+      "lost_nonzero_seconds": 0,
+      "affected_intervals": 0,
+      "affected_fraction": 0.0,
+      "lost_kWh": 0.0,
+      "lost_fraction": 0.0
+    },
+    "washer": {
+      "events": 5,
+      "complete": 5,
+      "curtailed": 0,
+      "horizon": 0,
+      "withheld": 0,
+      "proposed_kWh": 0.3375822222222222,
+      "delivered_kWh": 0.3375822222222222,
+      "lost_nonzero_seconds": 0,
+      "affected_intervals": 0,
+      "affected_fraction": 0.0,
+      "lost_kWh": 0.0,
+      "lost_fraction": 0.0
+    },
+    "dishwasher": {
+      "events": 8,
+      "complete": 8,
+      "curtailed": 0,
+      "horizon": 0,
+      "withheld": 0,
+      "proposed_kWh": 1.5170030555555551,
+      "delivered_kWh": 1.5170030555555556,
+      "lost_nonzero_seconds": 0,
+      "affected_intervals": 0,
+      "affected_fraction": 0.0,
+      "lost_kWh": 0.0,
+      "lost_fraction": 0.0
+    }
+  },
+  "curtailed_intervals": 0,
+  "lost_nonzero_seconds": {},
+  "input_sha256": {
+    "hourly-guide.csv": "eed85910568d9facc4c8e1e7b8bcb43525d00270c59c01030295dce3996fbf46",
+    "empirical-r1hz-reuse.npz": "3b47ef2da42abf54516b773d282bd77bbfb890e73e304bef20aa412a3dec8bfa"
+  },
+  "code_sha256": "4d221532587d38b8ebac69454dc3723b5f9e7cf8a11ecd69522820daab451443",
+  "output_sha256": {
+    "trace.csv": "9e57cdb4f685863ded846ecb937703ec9f3cff1dd8b5ccd343958188eeb332a6",
+    "trace.pdf": "faf0a9ac5ed30df0c0e0dabb6a794b346151c46aefa6f66bcc79aa59178f15a9",
+    "trace.traces.pdf": "183dcf8111afecd1fde2eccd3050b9178f42d982964ab6c4c005c0eacf2c099c",
+    "trace.events.csv": "dd91d8cdf44ab809de5e7cc7fc8fafb3a8f2c864650e4e357690de8e21b5e094"
+  },
+  "inputs": {
+    "utility": {
+      "used": true,
+      "filename": "hourly-guide.csv",
+      "sha256": "eed85910568d9facc4c8e1e7b8bcb43525d00270c59c01030295dce3996fbf46"
+    },
+    "weather": {
+      "used": false,
+      "filename": null,
+      "sha256": null
+    },
+    "profile": {
+      "used": false,
+      "filename": null,
+      "sha256": null
+    },
+    "waveform_bank": {
+      "used": true,
+      "filename": "empirical-r1hz-reuse.npz",
+      "sha256": "3b47ef2da42abf54516b773d282bd77bbfb890e73e304bef20aa412a3dec8bfa"
+    }
+  },
+  "channels_resolved": {
+    "fridge": {
+      "waveform": "waveform bank",
+      "schedule": "seeded idle gaps",
+      "power_multiplier": 1.0,
+      "role": "consumption"
+    },
+    "washer": {
+      "waveform": "waveform bank",
+      "schedule": "seeded idle gaps",
+      "power_multiplier": 1.0,
+      "role": "consumption"
+    },
+    "dryer": {
+      "waveform": "waveform bank",
+      "schedule": "seeded idle gaps",
+      "power_multiplier": 1.0,
+      "role": "consumption"
+    },
+    "dishwasher": {
+      "waveform": "waveform bank",
+      "schedule": "seeded idle gaps",
+      "power_multiplier": 1.0,
+      "role": "consumption"
+    }
+  },
+  "software": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "pandas": "2.2.3",
+    "matplotlib": "3.11.2",
+    "generator_files_sha256": {
+      "__init__.py": "388bf705461278e2204c9e30345f683c32d9b53c75b4a3300a75ff5617e9cf18",
+      "events.py": "2d58ac4deff4a2bff8bfb5434fbf261c33cbab3b97fafcd6296ecb2063292f77",
+      "exports.py": "be3c11e1a3bfad84ea40a8319ba126bced841a88c95dea130f01f057a2df0062",
+      "household.py": "4d221532587d38b8ebac69454dc3723b5f9e7cf8a11ecd69522820daab451443",
+      "replay.py": "417a66ac79c91262b49d3d0784b9b8238241efc9deb04cbe6377dd7572f507b7"
+    }
+  },
+  "design_choices": {
+    "background": {
+      "model": "constant",
+      "source": "synthetic unassigned load",
+      "normalization": "per guide interval"
+    },
+    "meter_policy": "retain full-second prefix; curtail remainder",
+    "priority": "fixed",
+    "weather_source": "unused",
+    "mains_identity": "background + sum(consumption) - positive PV",
+    "aggregation": "one-second native watts; duration-weighted mean per export bin",
+    "guide_energy_check": "exact on native grid; bins crossing guide boundaries lose within-bin timing",
+    "histogram": "time-weighted distribution per channel",
+    "trace_pdf": "ordered first, minimum, maximum and last sample in each overview bucket",
+    "event_accounting": "waveform proposals within horizon; HVAC control segments and PV processing blocks; state depends on delivered heat"
+  },
+  "recording": {
+    "samples": 10080,
+    "duration_seconds": 604800,
+    "start_inclusive": "2020-05-25 00:00:00+00:00",
+    "end_exclusive": "2020-06-01 00:00:00+00:00",
+    "timezone": "UTC"
+  },
+  "randomness": {
+    "master_seed": 7,
+    "numpy_bit_generator": "PCG64",
+    "seed_sequence": "[master_seed, stream_id]",
+    "appliance_stream_ids": {
+      "fridge": 0,
+      "washer": 1,
+      "dryer": 2,
+      "dishwasher": 3
+    },
+    "auxiliary_stream_ids": {
+      "background": 951,
+      "clouds": 7321,
+      "laundry": 3917,
+      "oven_day": 9731,
+      "oven_gap": 6209
+    }
+  },
+  "generation_config": {
+    "utility_csv": "hourly-guide.csv",
+    "feeling_lucky": false,
+    "start": null,
+    "duration_seconds": null,
+    "background": "constant",
+    "background_w": 220,
+    "outside_c": 12,
+    "hdf5": false,
+    "event_ledger": true,
+    "routine": "idle",
+    "priority": "fixed",
+    "appliances": "fridge;washer;dryer;dishwasher",
+    "dryer_audit_csv": null,
+    "profile": null,
+    "appliance_scale": [],
+    "step_seconds": 60,
+    "seed": 7,
+    "timestamp_position": "start",
+    "waveforms": "empirical-r1hz-reuse.npz",
+    "weather_csv": null,
+    "latitude": 49.2,
+    "longitude": -123.2,
+    "utc_offset": 0.0,
+    "setpoint_c": 20,
+    "cooling_setpoint_c": 24,
+    "cooler_w": 2500,
+    "seasonal_cloud_cover": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "winter_cloud_boost": 0,
+    "pv_noise_sd": 0.02,
+    "heater_w": 3000,
+    "heat_loss_w_per_c": 120,
+    "pv_kw": 4
+  },
+  "recipe_sha256": "9f157d98c4b4d9c870ce70eefdd06eed103cc945c91a0075fc2af2fad2a9f3d2",
+  "csv_sha256": "9e57cdb4f685863ded846ecb937703ec9f3cff1dd8b5ccd343958188eeb332a6",
+  "replay_csv_match": null
+}

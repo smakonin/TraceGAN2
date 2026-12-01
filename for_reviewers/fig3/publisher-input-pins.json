@@ -1,0 +1,18 @@
+{
+  "HUE Residential_1.csv": {
+    "bytes": 584643,
+    "sha256": "eed8f6cbd652b69a4e956e9ddff20c624bb13200faee8a82c7408795b68e28e2"
+  },
+  "HUE Weather_YVR.csv": {
+    "bytes": 2490817,
+    "sha256": "3f11f244d1e295363b62de1e5dc481232fedce22cb8c4371a0c12166b069dc79"
+  },
+  "AMPds2 Electricity_P.csv": {
+    "bytes": 77616811,
+    "sha256": "c5564ba459b74b3df4ca6379769f953526ea3e00cc214f6d8bb914dd8fc11fad"
+  },
+  "derived guide.csv": {
+    "sha256": "2c59fe14a2d336c450117b0e63eaa4de0d437896bba3b521fc989aaa2edc21ab",
+    "guide_hours": 168
+  }
+}

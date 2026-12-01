@@ -1,0 +1,50 @@
+{
+  "doi": "10.1038/s41597-019-0212-5",
+  "dataset_doi": "10.6084/m9.figshare.c.4502780",
+  "source_clock": "Unix ms UTC",
+  "window_clock": "Asia/Seoul",
+  "cases": [
+    {
+      "role": "train",
+      "home": "02",
+      "start_local": "2016-10-02",
+      "end_exclusive_local": "2016-10-09",
+      "site": "00_total",
+      "target": "01_fridge",
+      "coverage_sha256": "cdd9bea324d8cb6d86ece4ff09300d9234c9cc6255daeb7f125de3032e95e027",
+      "filename": "enertalk-dataset-02.zip",
+      "bytes": 782307228,
+      "archive_sha256": "1aba210ac4a978232676af3451e6ac782432f0d3b5e1ff06a77c4cefafc7ad43",
+      "publisher_md5": "c8a47ea9631894a081622d119b3e1a02",
+      "figshare_file_id": 15142082
+    },
+    {
+      "role": "train",
+      "home": "04",
+      "start_local": "2016-09-25",
+      "end_exclusive_local": "2016-10-02",
+      "site": "00_total",
+      "target": "04_fridge",
+      "coverage_sha256": "043e2ba9f083088237fd98d105e8cffc65af81a1efaea94027f19abc64b5eaed",
+      "filename": "enertalk-dataset-04.zip",
+      "bytes": 1939212711,
+      "archive_sha256": "c83973f198bfdfe04263e1c0833bf132a5ae43346cc1a6b8fd3af4128359e377",
+      "publisher_md5": "899f2d276e71faab0629d9238223ccf6",
+      "figshare_file_id": 15142091
+    },
+    {
+      "role": "validation",
+      "home": "05",
+      "start_local": "2016-09-04",
+      "end_exclusive_local": "2016-09-11",
+      "site": "00_total",
+      "target": "01_fridge",
+      "coverage_sha256": "6bf8beefb63214acfc05ff0c027629d13d0a766420f327d7fac35585f5cd31a9",
+      "filename": "enertalk-dataset-05.zip",
+      "bytes": 1557470492,
+      "archive_sha256": "68a292b2ee86b94b017cd3b915099f3a8b7e9525a116634802435d2a4e81b9e0",
+      "publisher_md5": "c9b641d02743236b899f8991e6c896e5",
+      "figshare_file_id": 15142097
+    }
+  ]
+}

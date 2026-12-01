@@ -1,0 +1,28 @@
+{
+  "minute_csv_sha256": "e90a96b17d75664aaf3e6b6205d74adbaf27967f4c034b756dbf40cb47432165",
+  "event_ledger_sha256": "6f0fa93b112dd405242f577ca04a35591fa4237877e92abe97c1d8b5ae562265",
+  "pdf_hash_matches": {
+    "house1-seed1308.pdf": true,
+    "house1-seed1308.traces.pdf": true
+  },
+  "guide_hours": 168,
+  "matching_minutes": 10080,
+  "max_absolute_hourly_error_kwh": 4.440892098500626e-15,
+  "guide_total_kwh": 238.677,
+  "generated_total_kwh": 238.67700000000002,
+  "embedded_plot_rows_verified": 600,
+  "embedded_plot_sha256": "e2145cec73dbe59023a56418cc4da286b6dc6279fc124534f6e74169681c9732",
+  "manuscript_source_checked": true,
+  "weekly_dryer_kwh": 1.209711229899393,
+  "dryer_episode_delivered_kwh": {
+    "dryer-1": 0.3222357339590788,
+    "dryer-2": 0.3841534583748711,
+    "dryer-3": 0.5033220375654432
+  },
+  "figure3_event_id": "dryer-2",
+  "figure3_waveform_bank_sample_id": "eval:326",
+  "figure3_event_start_local": "2013-02-25 19:40:19",
+  "figure3_event_end_exclusive_local": "2013-02-25 20:16:35",
+  "measured_cycle_pulses_above_1500w": 6,
+  "synthetic_cycle_pulses_above_1500w": 4
+}

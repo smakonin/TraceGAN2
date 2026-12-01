@@ -1,0 +1,38 @@
+{
+  "evaluated_commit": "ac27dc0f1f2dfa4bb3c230ab0528d43ded3ef632",
+  "table_v_companion_commit": "7b6057fcd25a159d280d56625b8dd90367f517bd",
+  "archive": "source/tracegan-runtime-ac27dc0.tar.gz",
+  "archive_sha256": "0b8fc3e5c87bc6f1f38ebd56d1dfbe573772959784a254cb78a9df7755d71895",
+  "scope": "CPU household replay and Table V DAE scoring",
+  "file_sha256": {
+    "LICENSE.txt": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "cite.bib": "21d53c9fc7f9b0852bfe802443752332807df25eb9b527600259ca08c58dd6b9",
+    "docs/NOTICE.md": "d8f8671be2863e14d5fae2f395382f2d055b5b02190a5ea6b8bc56b667bfc568",
+    "docs/third-party/NILMTK-contrib-LICENSE.txt": "b284b9c7db21e1b68351974d5a16115a7dcbe615630d53ffe6be8ffd7df774c2",
+    "synth_gen_tool/__init__.py": "388bf705461278e2204c9e30345f683c32d9b53c75b4a3300a75ff5617e9cf18",
+    "synth_gen_tool/events.py": "2d58ac4deff4a2bff8bfb5434fbf261c33cbab3b97fafcd6296ecb2063292f77",
+    "synth_gen_tool/exports.py": "be3c11e1a3bfad84ea40a8319ba126bced841a88c95dea130f01f057a2df0062",
+    "synth_gen_tool/household.py": "4d221532587d38b8ebac69454dc3723b5f9e7cf8a11ecd69522820daab451443",
+    "synth_gen_tool/replay.py": "417a66ac79c91262b49d3d0784b9b8238241efc9deb04cbe6377dd7572f507b7",
+    "tracegan/__init__.py": "2197218c8d26ca52f568fbc7a6bc2ca0b44eaac1db366b45d9ad9dfbd5b3a15f",
+    "tracegan/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracegan/models/dae.py": "2228c9fce7fc86982b27bdadead356cb365cbce6e763726d379cd471eb00ffa7"
+  },
+  "committed_files": [
+    "synth_gen_tool/__init__.py",
+    "synth_gen_tool/events.py",
+    "synth_gen_tool/exports.py",
+    "synth_gen_tool/household.py",
+    "synth_gen_tool/replay.py",
+    "tracegan/__init__.py",
+    "tracegan/models/dae.py",
+    "LICENSE.txt",
+    "cite.bib",
+    "docs/NOTICE.md",
+    "docs/third-party/NILMTK-contrib-LICENSE.txt"
+  ],
+  "packaging_shim": {
+    "path": "tracegan/models/__init__.py",
+    "purpose": "Empty namespace initializer exposes the exact archived DAE without importing unused research models."
+  }
+}

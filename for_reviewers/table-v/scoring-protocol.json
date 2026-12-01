@@ -1,0 +1,91 @@
+{
+  "scope": "Prospective supervised ordinary-refrigerator NILM transfer. ENERTALK fitting and validation, SmartNIALMeter field test.",
+  "revision": "ac27dc0f1f2dfa4bb3c230ab0528d43ded3ef632",
+  "bank_sha256": "0985b4b7e100e83d1098d0833c25808cea8365f040c840de6319af87160c66d0",
+  "refiner_sha256": "3344b8f9b5d86cd572af140378cdf01caa69dbbea14821b7d7971d7502dbe33e",
+  "profile_sha256": "fa76034110990a00746df5f96d4fc7f16012ea6866c0f53d368ef84d98b463d2",
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "fixed_enertalk_train": [
+    {
+      "home": "02",
+      "start_kst": "2016-10-02",
+      "end_exclusive_kst": "2016-10-09",
+      "mains": "00_total",
+      "fridge": "01_fridge"
+    },
+    {
+      "home": "04",
+      "start_kst": "2016-09-25",
+      "end_exclusive_kst": "2016-10-02",
+      "mains": "00_total",
+      "fridge": "04_fridge"
+    }
+  ],
+  "fixed_enertalk_validation": [
+    {
+      "home": "05",
+      "start_kst": "2016-09-04",
+      "end_exclusive_kst": "2016-09-11",
+      "mains": "00_total",
+      "fridge": "01_fridge"
+    }
+  ],
+  "test_cases": "test-cases.csv",
+  "test_source_members": "source-members.csv",
+  "test_mains": "cii-adapter.h5",
+  "primary_test_reference": "fridge.h5",
+  "additional_reserved_channels": [
+    "washing_machine.h5",
+    "tumble_dryer.h5",
+    "dishwasher.h5"
+  ],
+  "test_clock": "UTC",
+  "cadence_seconds": 60,
+  "test_native_cell_seconds": 5,
+  "minimum_common_native_cells": 9,
+  "tested_activity_rule": "Both reference and nonnegative predicted mean active W > 50 W",
+  "ridge_mask_column": "ridge_fridge",
+  "dae_mask_column": "dae_fridge",
+  "ridge_features": [
+    "mains",
+    "one-minute backward difference",
+    "five-minute trailing mean"
+  ],
+  "dae_sequence_length_minutes": 15,
+  "dae_prediction": "Centre output of each fully observed mains context",
+  "arms": [
+    "R",
+    "R plus K resampled aligned real windows",
+    "R plus K aligned TraceGAN HLST windows"
+  ],
+  "K_rule": "Number of eligible labelled real base windows under the fixed architecture's training protocol",
+  "fixed_across_matched_arms": [
+    "real base",
+    "real validation",
+    "model type",
+    "paired model initialization",
+    "number of optimizer updates",
+    "test masks",
+    "thresholds",
+    "outputs and metrics"
+  ],
+  "augmentation_source_restriction": "Prespecified guide-free or training-side weather and guide only. No test or fixed validation inputs may inform synthesis or tuning.",
+  "primary_comparison": "DAE R+HLST minus DAE R+real, difference of paired household MAE in watts, equal-weight households and seeds",
+  "secondary_comparisons": [
+    "DAE R+HLST minus DAE R",
+    "same paired contrasts for F1 and energy error",
+    "ridge analogues",
+    "training median constant and historical 51 W always-on on identical support"
+  ],
+  "model_outcomes_consulted_for_test_selection": false,
+  "test_screen": {
+    "minimum_fridge_minutes": 9072,
+    "minimum_fridge_minutes_per_day": 1152,
+    "minimum_dae_fridge_minutes": 5040,
+    "week_order": "earliest full UTC Monday-to-Monday, outside documented maintenance"
+  }
+}

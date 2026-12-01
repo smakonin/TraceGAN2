@@ -1,0 +1,344 @@
+{
+  "02": [
+    {
+      "member": "02/20161001/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 2239347429,
+      "first_timestamp_ms": 1475280000560.0,
+      "last_timestamp_ms": 1475366391503.0
+    },
+    {
+      "member": "02/20161002/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1736841052,
+      "first_timestamp_ms": 1475366401570.0,
+      "last_timestamp_ms": 1475452799023.0
+    },
+    {
+      "member": "02/20161003/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1352846120,
+      "first_timestamp_ms": 1475452800070.0,
+      "last_timestamp_ms": 1475539200063.0
+    },
+    {
+      "member": "02/20161004/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 363512922,
+      "first_timestamp_ms": 1475539205550.0,
+      "last_timestamp_ms": 1475625590213.0
+    },
+    {
+      "member": "02/20161005/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1290487711,
+      "first_timestamp_ms": 1475625601280.0,
+      "last_timestamp_ms": 1475712000703.0
+    },
+    {
+      "member": "02/20161006/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1552465582,
+      "first_timestamp_ms": 1475712001550.0,
+      "last_timestamp_ms": 1475798390123.0
+    },
+    {
+      "member": "02/20161007/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1294121,
+      "first_timestamp_ms": 1475798400050.0,
+      "last_timestamp_ms": 1475884800513.0
+    },
+    {
+      "member": "02/20161008/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 2218270970,
+      "first_timestamp_ms": 1475884801580.0,
+      "last_timestamp_ms": 1475971193813.0
+    },
+    {
+      "member": "02/20161001/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 1800314759,
+      "first_timestamp_ms": 1475280000550.0,
+      "last_timestamp_ms": 1475366387013.0
+    },
+    {
+      "member": "02/20161002/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 914474284,
+      "first_timestamp_ms": 1475366400080.0,
+      "last_timestamp_ms": 1475452790133.0
+    },
+    {
+      "member": "02/20161003/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 579302726,
+      "first_timestamp_ms": 1475452800200.0,
+      "last_timestamp_ms": 1475539179373.0
+    },
+    {
+      "member": "02/20161004/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 213154331,
+      "first_timestamp_ms": 1475539200490.0,
+      "last_timestamp_ms": 1475625599973.0
+    },
+    {
+      "member": "02/20161005/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 3778529294,
+      "first_timestamp_ms": 1475625630070.0,
+      "last_timestamp_ms": 1475711991703.0
+    },
+    {
+      "member": "02/20161006/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 1441558695,
+      "first_timestamp_ms": 1475712000780.0,
+      "last_timestamp_ms": 1475798400243.0
+    },
+    {
+      "member": "02/20161007/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 260282204,
+      "first_timestamp_ms": 1475798401310.0,
+      "last_timestamp_ms": 1475884800573.0
+    },
+    {
+      "member": "02/20161008/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 3460934785,
+      "first_timestamp_ms": 1475884841700.0,
+      "last_timestamp_ms": 1475971199953.0
+    }
+  ],
+  "04": [
+    {
+      "member": "04/20160924/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1214339518,
+      "first_timestamp_ms": 1474675200440.0,
+      "last_timestamp_ms": 1474761599123.0
+    },
+    {
+      "member": "04/20160925/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 411587877,
+      "first_timestamp_ms": 1474761600610.0,
+      "last_timestamp_ms": 1474847996893.0
+    },
+    {
+      "member": "04/20160926/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 3120994155,
+      "first_timestamp_ms": 1474848001960.0,
+      "last_timestamp_ms": 1474934400113.0
+    },
+    {
+      "member": "04/20160927/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 711329813,
+      "first_timestamp_ms": 1474934400500.0,
+      "last_timestamp_ms": 1475020800733.0
+    },
+    {
+      "member": "04/20160928/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 3095533727,
+      "first_timestamp_ms": 1475020800170.0,
+      "last_timestamp_ms": 1475107196833.0
+    },
+    {
+      "member": "04/20160929/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 2077774935,
+      "first_timestamp_ms": 1475107200880.0,
+      "last_timestamp_ms": 1475193599973.0
+    },
+    {
+      "member": "04/20160930/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1002809250,
+      "first_timestamp_ms": 1475193603870.0,
+      "last_timestamp_ms": 1475279991703.0
+    },
+    {
+      "member": "04/20161001/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1031882030,
+      "first_timestamp_ms": 1475280003560.0,
+      "last_timestamp_ms": 1475366400923.0
+    },
+    {
+      "member": "04/20160924/04_fridge.parquet.gzip",
+      "meter_id": "04_fridge",
+      "crc32": 1482518226,
+      "first_timestamp_ms": 1474675200260.0,
+      "last_timestamp_ms": 1474761599133.0
+    },
+    {
+      "member": "04/20160925/04_fridge.parquet.gzip",
+      "meter_id": "04_fridge",
+      "crc32": 3043968169,
+      "first_timestamp_ms": 1474761600190.0,
+      "last_timestamp_ms": 1474847983433.0
+    },
+    {
+      "member": "04/20160926/04_fridge.parquet.gzip",
+      "meter_id": "04_fridge",
+      "crc32": 3446535768,
+      "first_timestamp_ms": 1474848000490.0,
+      "last_timestamp_ms": 1474934400023.0
+    },
+    {
+      "member": "04/20160927/04_fridge.parquet.gzip",
+      "meter_id": "04_fridge",
+      "crc32": 1076647233,
+      "first_timestamp_ms": 1474934407160.0,
+      "last_timestamp_ms": 1475020800333.0
+    },
+    {
+      "member": "04/20160928/04_fridge.parquet.gzip",
+      "meter_id": "04_fridge",
+      "crc32": 3539344196,
+      "first_timestamp_ms": 1475020801470.0,
+      "last_timestamp_ms": 1475107200303.0
+    },
+    {
+      "member": "04/20160929/04_fridge.parquet.gzip",
+      "meter_id": "04_fridge",
+      "crc32": 3566071469,
+      "first_timestamp_ms": 1475107209430.0,
+      "last_timestamp_ms": 1475193585643.0
+    },
+    {
+      "member": "04/20160930/04_fridge.parquet.gzip",
+      "meter_id": "04_fridge",
+      "crc32": 1779300106,
+      "first_timestamp_ms": 1475193600710.0,
+      "last_timestamp_ms": 1475280000283.0
+    },
+    {
+      "member": "04/20161001/04_fridge.parquet.gzip",
+      "meter_id": "04_fridge",
+      "crc32": 3765015105,
+      "first_timestamp_ms": 1475280020410.0,
+      "last_timestamp_ms": 1475366387243.0
+    }
+  ],
+  "05": [
+    {
+      "member": "05/20160903/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 3936558139,
+      "first_timestamp_ms": 1472860800260.0,
+      "last_timestamp_ms": 1472947138583.0
+    },
+    {
+      "member": "05/20160904/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 82504572,
+      "first_timestamp_ms": 1472947200420.0,
+      "last_timestamp_ms": 1473033538893.0
+    },
+    {
+      "member": "05/20160905/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 3198745349,
+      "first_timestamp_ms": 1473033600730.0,
+      "last_timestamp_ms": 1473119937393.0
+    },
+    {
+      "member": "05/20160906/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 852927996,
+      "first_timestamp_ms": 1473120000260.0,
+      "last_timestamp_ms": 1473206335123.0
+    },
+    {
+      "member": "05/20160907/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 2528181648,
+      "first_timestamp_ms": 1473206400270.0,
+      "last_timestamp_ms": 1473292734893.0
+    },
+    {
+      "member": "05/20160908/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1011085063,
+      "first_timestamp_ms": 1473292800180.0,
+      "last_timestamp_ms": 1473379133143.0
+    },
+    {
+      "member": "05/20160909/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 1556279100,
+      "first_timestamp_ms": 1473379200300.0,
+      "last_timestamp_ms": 1473465532093.0
+    },
+    {
+      "member": "05/20160910/00_total.parquet.gzip",
+      "meter_id": "00_total",
+      "crc32": 4067896702,
+      "first_timestamp_ms": 1473465600350.0,
+      "last_timestamp_ms": 1473551932473.0
+    },
+    {
+      "member": "05/20160903/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 1693706817,
+      "first_timestamp_ms": 1472860800790.0,
+      "last_timestamp_ms": 1472947182843.0
+    },
+    {
+      "member": "05/20160904/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 4102148619,
+      "first_timestamp_ms": 1472947200960.0,
+      "last_timestamp_ms": 1473033585183.0
+    },
+    {
+      "member": "05/20160905/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 1583517874,
+      "first_timestamp_ms": 1473033600240.0,
+      "last_timestamp_ms": 1473119981073.0
+    },
+    {
+      "member": "05/20160906/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 3780181960,
+      "first_timestamp_ms": 1473120000140.0,
+      "last_timestamp_ms": 1473206392773.0
+    },
+    {
+      "member": "05/20160907/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 83290371,
+      "first_timestamp_ms": 1473206400830.0,
+      "last_timestamp_ms": 1473292787673.0
+    },
+    {
+      "member": "05/20160908/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 1511183534,
+      "first_timestamp_ms": 1473292800740.0,
+      "last_timestamp_ms": 1473379185833.0
+    },
+    {
+      "member": "05/20160909/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 358896591,
+      "first_timestamp_ms": 1473379200900.0,
+      "last_timestamp_ms": 1473465595223.0
+    },
+    {
+      "member": "05/20160910/01_fridge.parquet.gzip",
+      "meter_id": "01_fridge",
+      "crc32": 2641905623,
+      "first_timestamp_ms": 1473465600300.0,
+      "last_timestamp_ms": 1473551990693.0
+    }
+  ]
+}

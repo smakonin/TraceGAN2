@@ -1,0 +1,26 @@
+{
+  "inventory_date": "2026-12-01",
+  "manuscript_title": "TraceGAN Household Load Synthesis Tool",
+  "manuscript_files_sha256": {
+    "main.pdf": "565b39052c38275c4c06a5819618e8504c0c519c0af6d17b4078e7a7362e945d",
+    "main.tex": "1f73e8ba3ced8ee086e96ff6da172f2abcc72c67b8ea92e3e91345000afc2041",
+    "references/related-work.bib": "c4dc63f078339fafb1de2cf9a07d5523c5e481c7a70de238938f66af29bc9ae7"
+  },
+  "shared_waveform_bank": {
+    "path": "inputs/banks/revised-7.npz",
+    "sha256": "0985b4b7e100e83d1098d0833c25808cea8365f040c840de6319af87160c66d0",
+    "identity": "phase-timing-v3, retained shared refiner, model seed 7",
+    "used_by": [
+      "figure3",
+      "table-i",
+      "table-v"
+    ]
+  },
+  "manuscript_files_scope": "Archived manuscript fingerprint inventory recorded with the original replay package.",
+  "current_draft_files_sha256": {
+    "main.pdf": "995b79c36f82d153044899d4fecebf218f2a9e472b4726afad22de8f87ad8818",
+    "main.tex": "25e4939afc1d9a27495baae6aca99134f2e264dcfc03415498156157ed0bf249",
+    "references/related-work.bib": "c4dc63f078339fafb1de2cf9a07d5523c5e481c7a70de238938f66af29bc9ae7"
+  },
+  "current_draft_scope": "Draft checked when staging this package. The current Figure 3 data table matches the archived figure values."
+}

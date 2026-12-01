@@ -1,0 +1,102 @@
+{
+  "frozen_on": "2026-12-01 America/Vancouver",
+  "purpose": "Measured multi-home fidelity of meter-guided scenarios and switching diagnostics",
+  "case_catalog": "test-cases.csv",
+  "sources": "source-members.csv",
+  "source_root": "$SMARTNIALMETER_ROOT",
+  "bank_receipts": "banks.json",
+  "generator_worktree": "$GENERATOR_TREE",
+  "evaluated_generator_source_revision": "ac27dc0f1f2dfa4bb3c230ab0528d43ded3ef632",
+  "staged_identical_generator_revision": "7b6057fcd25a159d280d56625b8dd90367f517bd",
+  "generator_file_sha256": {
+    "synth_gen_tool/__init__.py": "388bf705461278e2204c9e30345f683c32d9b53c75b4a3300a75ff5617e9cf18",
+    "synth_gen_tool/events.py": "2d58ac4deff4a2bff8bfb5434fbf261c33cbab3b97fafcd6296ecb2063292f77",
+    "synth_gen_tool/exports.py": "be3c11e1a3bfad84ea40a8319ba126bced841a88c95dea130f01f057a2df0062",
+    "synth_gen_tool/household.py": "4d221532587d38b8ebac69454dc3723b5f9e7cf8a11ecd69522820daab451443",
+    "synth_gen_tool/replay.py": "417a66ac79c91262b49d3d0784b9b8238241efc9deb04cbe6377dd7572f507b7"
+  },
+  "comparison_arms": [
+    {
+      "id": "hlst",
+      "bank": "waveforms"
+    },
+    {
+      "id": "flat_guide",
+      "recipe": "1000 * guide energy_kWh held per minute of its own hour; no submeter"
+    },
+    {
+      "id": "measured_reuse",
+      "bank": "empirical_reuse"
+    }
+  ],
+  "shared_scheduled_settings": {
+    "roster": [
+      "fridge",
+      "washer",
+      "dryer",
+      "dishwasher"
+    ],
+    "scheduler_seeds": [
+      7,
+      17,
+      27
+    ],
+    "time_zone": "UTC",
+    "timestamp_position": "start",
+    "utc_offset": 0,
+    "guide_seconds": 3600,
+    "export_interval_seconds": 60,
+    "native_seconds": 1,
+    "profile": null,
+    "weather": null,
+    "priority": "fixed",
+    "routine": "idle",
+    "background": "constant",
+    "appliance_scale": 1,
+    "event_ledger": true
+  },
+  "eligibility": {
+    "fixed_hour_cells": 720,
+    "minimum_guide_observed_cells_per_hour": 648,
+    "maximum_run_of_missing_cells_within_hour": 24,
+    "minimum_joint_cells_per_minute": 9,
+    "minimum_primary_peak_hours_per_week": 152,
+    "qualifying_minutes_for_primary_peak_hour": 54,
+    "qualifying_minutes_for_peak_sensitivity": 60,
+    "minimum_valid_minutes_for_each_pair": 8568,
+    "minimum_all_four_valid_minutes": 8064,
+    "minimum_all_four_minutes_each_day": 1008,
+    "earliest_eligible_maximum_weeks_per_home": 2,
+    "minimum_weeks_start_spacing_days": 28
+  },
+  "mains_primary": "per-hour absolute error of maximum one-minute W on identical eligible timestamp support",
+  "mains_secondary": [
+    "on-hour jumps",
+    "within-hour jumps",
+    "hourly peak excess",
+    "guide closure",
+    "residual share"
+  ],
+  "guide_closure_absolute_tolerance_kWh": 1e-08,
+  "channel_activity_rule": "minute W strictly greater than channel threshold",
+  "activity_threshold_W": {
+    "fridge": 20,
+    "washer": 10,
+    "dryer": 100,
+    "dishwasher": 10
+  },
+  "transition_rules": {
+    "adjacent_joint_eligible_minutes_only": true,
+    "coincident_switch_min_channels": 2,
+    "split_direction": "all on, all off, mixed",
+    "split_hour_boundary": true,
+    "cancellation": "1 - abs(sum(delta_W)) / sum(abs(delta_W)) over switching channels, if denominator positive",
+    "similar_edge_abs_tol_W": 25,
+    "similar_edge_rel_tol_to_larger": 0.2,
+    "similar_edges_rule": "greater of absolute and relative tolerance"
+  },
+  "aggregation": "minutes/hours within case, seeds within week, weeks within home, equal homes",
+  "scoring_ran_before_freeze": false,
+  "recording_coverage_used_for_selection": true,
+  "outcome_values_or_activity_used_for_selection_or_tuning": false
+}

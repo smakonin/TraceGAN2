@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-01",
+  "python": "CPython 3.12.14",
+  "platform": "macOS arm64",
+  "package_versions": {
+    "numpy": "2.5.4",
+    "pandas": "2.2.3",
+    "pyarrow": "18.1.0",
+    "tables": "3.11.1",
+    "torch": "2.15.0",
+    "matplotlib": "3.11.2"
+  },
+  "data_and_masks_verified": {
+    "enertalk_zip_archives": 3,
+    "smartnialmeter_hdf5_members": 15,
+    "smartnialmeter_minute_masks": 3
+  },
+  "local_replay_vs_verified_source_outputs": {
+    "train-02-minutes.csv.gz": {
+      "decompressed_sha256": "10c153da37b09222082b9402de5d693019575e4eee22b7d754fb3b1366eced5a"
+    },
+    "train-04-minutes.csv.gz": {
+      "decompressed_sha256": "507364003130d8a6ad452fb06b52ea1d45619c81b6ea00b140b9acab56b4c86b"
+    },
+    "validation-05-minutes.csv.gz": {
+      "decompressed_sha256": "fe228c9de8a7e2ea8bc9bb31355222a35e1c26b70446daf23a1ca530ff84296c"
+    },
+    "train-validation-counts.csv": {
+      "sha256": "0dbbf4a602f29c446c208e9a2ee3fafe850fc45357484397ab1e6d8fa58d75bb",
+      "comparisons": 3
+    },
+    "field-v1/house-seed.csv": {
+      "sha256": "f177b32dafb28ff1c4b4c0d64a52d874522c111a988cd7c818437224d52aaffd",
+      "comparisons": 3
+    },
+    "field-v1/day-scores.csv": {
+      "sha256": "7d94532ca2756ae16d2bc2c6ca4888abde84137a792f593285a4a371e8bbe1ea",
+      "comparisons": 3
+    },
+    "field-v1/paired.csv": {
+      "sha256": "8fd65cf2e9071b880dbadccb41defe0be19a9a5ac6179dbbd8d83d8fb1d47a7b",
+      "comparisons": 3
+    },
+    "field-v1/scenario-7.csv": {
+      "sha256": "436c1bf6c95e5e8113d906ad5878d2ec49be158ef77aecf255e1733676421dee",
+      "comparisons": 3
+    },
+    "field-v1/scenario-17.csv": {
+      "sha256": "fa29bfce99c231d1bebcd49b471c3c94b3f185e9bfef3f7fe284ddc1d212db18",
+      "comparisons": 3
+    },
+    "field-v1/scenario-27.csv": {
+      "sha256": "eb15ab52fb37917d31cdc22f26eb0ff44cb2bc21817cf1b9e2bb8a992ee7678d",
+      "comparisons": 3
+    },
+    "field-v1/table-v.csv": {
+      "sha256": "0de4ed6c84e6d9fb5e9ef9d2befe4437b6eb9e88a684966328623f7e1bd58fcc",
+      "comparisons": 2
+    }
+  },
+  "checks": "Original data were read in place. A fresh runtime was extracted from the frozen RC1 Git archive. Minute power preprocessing, three synthetic scenarios, paired models, test masks, and Table V were regenerated. Output path and gzip header changes are excluded from value comparisons.",
+  "packaged_shell_wrapper_replay": {
+    "fresh_output_directory": true,
+    "working_directory_outside_bundle": true,
+    "shared_relative_bank_default": true,
+    "test_masks_regenerated": 3,
+    "byte_identical_output_csvs": 6,
+    "table_v_numeric_check": "passed"
+  }
+}
