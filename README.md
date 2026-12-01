@@ -1,5 +1,7 @@
 # TraceGAN v2
 
+[HLST documentation](https://makonin.com/TraceGAN2/)
+
 TraceGAN v2 includes New GAN, a class-conditional progressive Wasserstein GAN for appliance power traces, and the Household Load Synthesis Tool (HLST). New GAN trains on prepared 1 Hz windows and exports appliance waveform banks. HLST schedules those waveforms in household scenarios and writes aggregate and appliance-level traces. See the [documentation website source](docs/pages/index.html). New GAN is a PyTorch implementation of the published TraceGAN method. The existing waveform bank was used as a file-format reference.
 
 See the [original TraceGAN repository](https://github.com/smakonin/TraceGAN) and Harell et al., *TraceGAN: Synthesizing Appliance Power Signatures Using Generative Adversarial Networks*, Section III and Algorithm 1. [IEEE Transactions on Smart Grid](https://doi.org/10.1109/TSG.2021.3078695)
