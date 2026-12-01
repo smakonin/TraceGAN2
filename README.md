@@ -10,7 +10,7 @@ See the [original TraceGAN repository](https://github.com/smakonin/TraceGAN) and
 
 ## Train and export TraceGAN2
 
-Install the package in a Python 3.11+ environment to make the `tracegan2` command available. Run the installation again after updating an existing checkout. [TraceGAN2 walkthrough](https://makonin.com/TraceGAN2/new-gan.html)
+Install the package in a Python 3.11+ environment to make the `tracegan2` command available. Run the installation again after updating an existing checkout. [TraceGAN2 walkthrough](https://makonin.com/TraceGAN2/tracegan2.html)
 
 ```sh
 python -m pip install -e .
