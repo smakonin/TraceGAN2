@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "generation_config": {
+    "feeling_lucky": true,
+    "appliances": "heating;pv",
+    "start": "2024-06-01T00:00:00",
+    "duration_seconds": 86400,
+    "utc_offset": -8,
+    "latitude": 49.2,
+    "longitude": -123.2,
+    "outside_c": 14,
+    "seed": 7,
+    "step_seconds": 60
+  }
+}
