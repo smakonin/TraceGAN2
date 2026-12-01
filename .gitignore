@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+*.pt
+*.npz
+
+# Local experiment data, checkpoints, and logs
+/experiments/

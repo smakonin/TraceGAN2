@@ -1,0 +1,54 @@
+# TraceGAN v2
+
+TraceGAN v2 includes New GAN, a class-conditional progressive Wasserstein GAN for appliance power traces, and the Household Load Synthesis Tool (HLST). New GAN trains on prepared 1 Hz windows and exports appliance waveform banks. HLST schedules those waveforms in household scenarios and writes aggregate and appliance-level traces. See the [documentation website source](docs/pages/index.html). New GAN is a PyTorch implementation of the published TraceGAN method. The existing waveform bank was used as a file-format reference.
+
+See the [original TraceGAN repository](https://github.com/smakonin/TraceGAN) and Harell et al., *TraceGAN: Synthesizing Appliance Power Signatures Using Generative Adversarial Networks*, Section III and Algorithm 1. [IEEE Transactions on Smart Grid](https://doi.org/10.1109/TSG.2021.3078695)
+
+## Train and export New GAN
+
+Create a Python 3.11+ environment and install the package.
+
+```sh
+python -m pip install -e .
+```
+
+Provide an NPZ with two arrays. Use measured training windows sampled at 1 Hz, in watts, with activations already selected. The loader accepts `watts` with shape `(N, 2176)` or `(N, 1, 2176)` and integer `labels` of shape `(N,)`. Include all four classes.
+
+| Label | Appliance |
+| --- | --- |
+| 0 | Refrigerator (`fridge`) |
+| 1 | Clothes washer (`washer`) |
+| 2 | Clothes dryer (`dryer`) |
+| 3 | Dishwasher (`dishwasher`) |
+
+```sh
+tracegan-paper train measured-windows.npz direct-gan.pt
+tracegan-paper export direct-gan.pt hlst-waveforms.npz --count-per-appliance 128 --seed 7
+```
+
+The default training schedule is 2,000 epochs at each of six resolutions, including 1,000 fade epochs after each resolution change. Select CUDA with `--device cuda` if available. For a pipeline check, use `--epochs-per-stage 2 --fade-epochs 2 --width 4 --latent-size 8 --critic-steps 1`. A shortened run only checks execution and format compatibility.
+
+The exported NPZ contains `watts` as float32 with shape `(N, 1, 2176)`, `labels` as int64 and `sample_ids` as unique Unicode strings, both of shape `(N,)`. The exporter converts the normalized predictions back to watts and clips negative readings at zero. Use `--min-active-wh` for optional rejection of windows with insufficient energy above their mean plus half a standard deviation. Choose this threshold for the sampling rate and appliances in the training data.
+
+Install the household dependencies with `python -m pip install -e ".[household]"`. Then run HLST using an absolute path to the exported bank. For NILMTK-compatible HDF5 output, install the `nilmtk-export` extra alongside `household` and pass `--hdf5`.
+
+```sh
+python -m synth_gen_tool.household --feeling-lucky --waveforms /path/to/hlst-waveforms.npz \
+  --appliances 'fridge;washer;dryer;dishwasher' --start 2020-02-03T00:00:00 \
+  --duration-seconds 86400 --step-seconds 60 --seed 7 --output smoke-house.csv
+```
+
+## Implementation decisions
+
+- The generator activates the label's latent-vector column, then doubles the time resolution with nearest-neighbor interpolation. The critic broadcasts the label as additional input channels. The training data and the critic fade shortcut use max pooling. Critic feature blocks use strided convolutions.
+- New GAN defaults to 50 feature channels and a latent dimension of 200. The 2,176 samples and four label IDs come from the HLST bank interface. Training here expects preselected windows, balances by appliance class, and standardizes power across the training data. Optional random shifts use endpoint padding. Dataset-specific window selection and balancing by physical appliance belong upstream.
+- The TraceGAN equations print the critic difference as fake minus real and show a linear critic-centering term. This implementation uses the positive real-minus-fake gap for the adaptive penalty and a squared centering term. The gap used to weight the penalty is detached from the gradient calculation. The generator minimizes the negative mean critic score.
+- This checkpoint format belongs to this implementation. It exports direct conditional-GAN waveforms. The HLST phase-prior and refiner banks are separate models. A full training run and evaluation on measured windows are needed to compare waveform quality with the original models.
+
+## Test
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The tests check progressive fade endpoints, the adaptive gradient penalty, and repeated NPZ export from a short CPU fit on artificial windows.

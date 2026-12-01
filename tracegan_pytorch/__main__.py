@@ -1,0 +1,74 @@
+"""Train from measured windows or export a trained model to an HLST bank."""
+
+import argparse
+from pathlib import Path
+
+import torch
+
+from .bank import APPLIANCES, WINDOW_SIZE
+from .export import export
+from .models import ModelConfig
+from .training import TrainingConfig, train
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    fit = commands.add_parser("train", help="train a conditional WGAN from labeled windows")
+    fit.add_argument("windows", type=Path)
+    fit.add_argument("checkpoint", type=Path)
+    fit.add_argument("--epochs-per-stage", type=int, default=2000)
+    fit.add_argument("--fade-epochs", type=int, default=1000)
+    fit.add_argument("--batch-size", type=int, default=32)
+    fit.add_argument("--critic-steps", type=int, default=5)
+    fit.add_argument("--max-shift", type=int, default=0, help="maximum random time shift in samples")
+    fit.add_argument("--width", type=int, default=50)
+    fit.add_argument("--latent-size", type=int, default=200)
+    fit.add_argument("--seed", type=int, default=7)
+    fit.add_argument("--device", default="cpu", help="cpu or a CUDA device, such as cuda:0")
+
+    sample = commands.add_parser("export", help="generate a waveform-bank NPZ for HLST")
+    sample.add_argument("checkpoint", type=Path)
+    sample.add_argument("bank", type=Path)
+    sample.add_argument("--count-per-appliance", type=int, default=128)
+    sample.add_argument("--min-active-wh", type=float, default=0.0, help="optional rejection threshold")
+    sample.add_argument("--seed", type=int, default=7)
+    sample.add_argument("--device", default="cpu", help="cpu or a CUDA device, such as cuda:0")
+
+    args = parser.parse_args()
+    try:
+        device = torch.device(args.device)
+        if device.type not in ("cpu", "cuda") or (device.type == "cuda" and not torch.cuda.is_available()):
+            raise ValueError("Choose CPU or an available CUDA device.")
+        if args.command == "train":
+            if args.windows.resolve() == args.checkpoint.resolve():
+                raise ValueError("The checkpoint must have a different path from the training data.")
+            model = ModelConfig(
+                window_size=WINDOW_SIZE,
+                classes=len(APPLIANCES),
+                width=args.width,
+                latent_size=args.latent_size,
+            )
+            config = TrainingConfig(
+                epochs_per_stage=args.epochs_per_stage,
+                fade_epochs=args.fade_epochs,
+                batch_size=args.batch_size,
+                critic_steps=args.critic_steps,
+                max_shift=args.max_shift,
+                seed=args.seed,
+            )
+            train(args.windows, args.checkpoint, model, config, device)
+        else:
+            if args.checkpoint.resolve() == args.bank.resolve():
+                raise ValueError("The waveform bank must have a different path from the checkpoint.")
+            export(
+                args.checkpoint, args.bank, args.count_per_appliance,
+                args.seed, device, args.min_active_wh,
+            )
+    except (KeyError, OSError, RuntimeError, ValueError) as error:
+        parser.exit(2, f"{parser.prog}: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

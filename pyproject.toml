@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracegan-v2"
+version = "2.0.0.dev0"
+description = "TraceGAN v2 with New GAN and the Household Load Synthesis Tool"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "torch>=2.2"]
+
+[project.optional-dependencies]
+household = ["pandas>=2.2", "matplotlib>=3.8"]
+nilmtk-export = ["tables>=3.10"]
+
+[project.scripts]
+synth-gen-tool = "synth_gen_tool.household:main"
+tracegan-paper = "tracegan_pytorch.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["tracegan_pytorch*", "synth_gen_tool*"]

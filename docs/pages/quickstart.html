@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generate your first day | TraceGAN</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">TraceGAN v2</a> / Household Load Synthesis Tool / Documentation</header><div class="layout"><nav aria-label="User guide"><a href="index.html">TraceGAN v2 guide</a><a href="quickstart.html" aria-current="page">Generate your first day</a><a href="inputs.html">Meter and weather inputs</a><a href="replay.html">JSON replay and variants</a><a href="parameters.html">Input parameter reference</a><a href="models.html">Appliance and weather models</a><a href="outputs.html">Output formats and energy checks</a><a href="validation.html">Validation and interpretation</a></nav><main><h1>Generate your first day</h1><p>Run these commands from the TraceGAN v2 checkout. Use Python 3.12 or newer. The heating and PV example runs without appliance weights.</p><h2>Install the generator</h2><pre><code>git clone https://github.com/smakonin/TraceGAN2.git
+cd TraceGAN2
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e &quot;.[household]&quot;</code></pre><h2>Run the supplied recipe</h2><p>Download <a download href="examples/solar-heating.json">solar-heating.json</a> into your working directory, or use the bundled copy as shown below. The recipe selects a 24-hour synthetic scenario, seed 7, and a fixed UTC offset of −8 hours.</p><pre><code>cp docs/pages/examples/solar-heating.json solar-heating.json
+synth-gen-tool --from-manifest solar-heating.json --output runs/day.csv</code></pre><p>Expect 1,440 rows. Each timestamp starts a one-minute interval. The CSV contains mains, heating, PV, and background. Open <code>day.traces.pdf</code> to inspect their timing, or <code>day.pdf</code> to inspect their power distributions.</p><h2>Reproduce the result</h2><pre><code>synth-gen-tool --from-manifest runs/day.manifest.json --output runs/replay.csv</code></pre><p>In the tested environment the generator reports that the CSV matches the original SHA-256. See <a href="replay.html">JSON replay and variants</a> to change the scenario.</p><h2>Verify a seed-only variant</h2><p>Run this from the same working directory. It edits only the seed, preserving the timeline and equipment.</p><pre><code>python - &lt;&lt;'PY'
+import json
+from pathlib import Path
+config = json.loads(Path("runs/day.manifest.json").read_text())["generation_config"]
+config["seed"] = 27
+Path("variant.json").write_text(json.dumps({"schema_version": 2, "generation_config": config}))
+PY
+synth-gen-tool --from-manifest variant.json --output runs/variant.csv
+synth-gen-tool --from-manifest runs/variant.manifest.json --output runs/variant-replay.csv
+cmp runs/day.csv runs/replay.csv
+cmp runs/variant.csv runs/variant-replay.csv</code></pre><p>Both comparisons should finish silently on macOS or Linux. The seed-27 variant should have a different CSV digest from seed 7. In a fresh Python 3.12.14 environment both replays were byte-identical to their respective originals. Both seeds produced 1,440 rows on the same timeline; 947 PV readings changed.</p><p><a href="parameters.html">Browse all input parameters and defaults →</a></p></main></div></body></html>
