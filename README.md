@@ -112,3 +112,5 @@ bin. Energy already below target is retained; the protected peak and activity
 threshold can limit the achievable reduction. With both optional corrections disabled, export applies the idle-margin correction alone.
 
 See the [whole-cycle evaluation](docs/whole-cycle-results.md) for the frozen household comparisons and the HLST replay checks.
+
+The two household profiles, two waveform banks, and two whole-cycle generator checkpoints are licensed under CC BY 4.0. [Asset notices and fingerprints](ASSET-LICENSES.md)
