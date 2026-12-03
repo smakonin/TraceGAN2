@@ -448,14 +448,19 @@ def generate(args):
         if not args.waveforms.is_file():
             raise ValueError("Supply a TraceGAN2 waveform bank with --waveforms.")
         with np.load(args.waveforms, allow_pickle=False) as data:
-            watts = data["watts"][:, 0]
-            bank = {n: np.maximum(watts[data["labels"] == APPLIANCES.index(n)], 0)
-                    for n in names if n in APPLIANCES and n not in args.cycles}
-            for name in bank.keys() & scales.keys():
-                factor = scales[name]
-                bank[name] = bank[name].astype(float) * factor
-            if any(x.ndim != 2 or not x.size or not np.isfinite(x).all() for x in bank.values()):
-                raise ValueError("Invalid appliance waveform bank")
+            requested = [n for n in names if n in APPLIANCES and n not in args.cycles]
+            if "offsets" in data or "format_version" in data:
+                from .cycle_bank import load_cycle_bank
+                bank = load_cycle_bank(data, requested, APPLIANCES, scales)
+            else:
+                watts = data["watts"][:, 0]
+                bank = {n: np.maximum(watts[data["labels"] == APPLIANCES.index(n)], 0)
+                        for n in names if n in APPLIANCES and n not in args.cycles}
+                for name in bank.keys() & scales.keys():
+                    factor = scales[name]
+                    bank[name] = bank[name].astype(float) * factor
+                if any(x.ndim != 2 or not x.size or not np.isfinite(x).all() for x in bank.values()):
+                    raise ValueError("Invalid appliance waveform bank")
     out = args.output.with_suffix(".csv")
     pdf = out.with_suffix(".pdf")
     if any(p and p.resolve() in (out.resolve(), pdf.resolve()) for p in (args.utility_csv, args.weather_csv, args.waveforms)):

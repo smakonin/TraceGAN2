@@ -6,6 +6,7 @@ from pathlib import Path
 import torch
 
 from .bank import APPLIANCES, WINDOW_SIZE
+from .cycles import CLASSES, WINDOW
 from .export import export
 from .models import ModelConfig
 from .training import TrainingConfig, train
@@ -35,6 +36,7 @@ def main() -> None:
     fit = commands.add_parser("train", help="train a conditional WGAN from labeled windows")
     fit.add_argument("windows", type=Path)
     fit.add_argument("checkpoint", type=Path)
+    fit.add_argument("--whole-cycles", action="store_true", help="use the frozen whole-cycle training archive")
     fit.add_argument("--epochs-per-stage", type=int, default=2000)
     fit.add_argument("--fade-epochs", type=int, default=1000)
     fit.add_argument("--batch-size", type=int, default=32)
@@ -48,6 +50,9 @@ def main() -> None:
     sample = commands.add_parser("export", help="generate a waveform-bank NPZ for HLST")
     sample.add_argument("checkpoint", type=Path)
     sample.add_argument("bank", type=Path)
+    sample.add_argument("--short-high-power-dryer", action="store_true", help="apply the peak-preserving training dryer profile to every dryer cycle")
+    sample.add_argument("--calibrate-cycle-energy", action="store_true", help="reduce whole-cycle bank median energy toward training-only targets")
+    sample.add_argument("--cycle-training-data", type=Path, help="verified frozen train.npz for older whole-cycle checkpoints")
     sample.add_argument("--count-per-appliance", type=int, default=128)
     sample.add_argument("--min-active-wh", type=float, default=0.0, help="optional rejection threshold")
     sample.add_argument("--seed", type=int, default=7)
@@ -60,8 +65,8 @@ def main() -> None:
             if args.windows.resolve() == args.checkpoint.resolve():
                 raise ValueError("The checkpoint must have a different path from the training data.")
             model = ModelConfig(
-                window_size=WINDOW_SIZE,
-                classes=len(APPLIANCES),
+                window_size=WINDOW if args.whole_cycles else WINDOW_SIZE,
+                classes=len(CLASSES if args.whole_cycles else APPLIANCES),
                 width=args.width,
                 latent_size=args.latent_size,
             )
@@ -79,7 +84,7 @@ def main() -> None:
                 raise ValueError("The waveform bank must have a different path from the checkpoint.")
             export(
                 args.checkpoint, args.bank, args.count_per_appliance,
-                args.seed, device, args.min_active_wh,
+                args.seed, device, args.min_active_wh, args.cycle_training_data, args.calibrate_cycle_energy, args.short_high_power_dryer,
             )
     except (KeyError, OSError, RuntimeError, ValueError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")

@@ -56,3 +56,49 @@ python -m unittest discover -s tests -v
 ```
 
 The tests check progressive fade endpoints, the adaptive gradient penalty, and repeated NPZ export from a short CPU fit on artificial windows.
+
+### Four-hour whole-cycle mode
+
+Use a frozen whole-cycle directory containing the manifest and its verified training archive.
+The following short CPU check uses two epochs per resolution. Training fits power
+normalization on valid training seconds and stores the empirical appliance-specific
+cycle durations and training archive checksum in the checkpoint. Export samples
+these durations with replacement and conditions the generator on each draw.
+
+```sh
+python -m tracegan_pytorch train /path/to/freeze/train.npz smoke.pt --whole-cycles --epochs-per-stage 2 --fade-epochs 2 --width 4 --latent-size 8 --critic-steps 1
+python -m tracegan_pytorch export smoke.pt cycles.npz --count-per-appliance 8 --seed 17
+```
+
+Version 2 banks pack 1 Hz float32 watts into a single array. Waveform i occupies
+`watts[offsets[i]:offsets[i+1]]`. The requested active duration in seconds is
+`duration[i]`; each waveform also includes 304 seconds of context on each side for
+washer and dryer, or 904 for dishwasher. Duration is a model conditioning input.
+Detected activity may differ. HLST reads these cycles with its existing
+`--waveforms` option and uses labels 1 (washer), 2 (dryer), and 3 (dishwasher).
+The four-class fixed-window training and export commands retain their existing format.
+
+Whole-cycle export fills the two designated context margins with the appliance's
+median standby watts, fitted from both valid idle margins of the frozen training
+records. The idle-margin step preserves the generated interior. New whole-cycle checkpoints carry
+these three levels. To export an older checkpoint, supply
+`--cycle-training-data /path/to/freeze/train.npz` to the export command. Both the
+split manifest and the checkpoint must identify that archive by SHA-256.
+
+Use `--short-high-power-dryer --cycle-training-data /path/to/freeze/train.npz`
+to apply the short, high-power profile to every dryer cycle. The exporter pairs
+duration and mean power from training dryers in the shortest quartile and
+highest mean-power quartile. It preserves each generated cycle's peak and idle
+margins. Export fails if a target is unreachable. To reproduce the profile trial
+banks, also pass `--calibrate-cycle-energy --seed 7 --count-per-appliance 128`
+on the checkpoint's original CUDA machine. The dryer profile is off by default.
+
+Add `--calibrate-cycle-energy` to a whole-cycle export to reduce excess energy.
+For older checkpoints also pass `--cycle-training-data /path/to/freeze/train.npz`.
+The per-appliance target is the median interior Wh across that appliance’s frozen
+training cycles. After generating the bank, the exporter fits one downward-only
+gain per appliance. It preserves the idle margins and the highest eight-second
+bin. Energy already below target is retained; the protected peak and activity
+threshold can limit the achievable reduction. With both optional corrections disabled, export applies the idle-margin correction alone.
+
+See the [whole-cycle evaluation](docs/whole-cycle-results.md) for the frozen household comparisons and the HLST replay checks.

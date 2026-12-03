@@ -9,6 +9,7 @@ from torch import Tensor
 from torch.nn import functional as F
 
 from .bank import atomic_output, load_training_windows
+from .cycles import CLASSES, WINDOW, load_cycles
 from .models import Critic, Generator, ModelConfig
 
 
@@ -62,15 +63,29 @@ def train(
     config: TrainingConfig,
     device: torch.device,
 ) -> None:
-    watts, labels = load_training_windows(windows_path)
+    cycle_info = None
+    if model_config.window_size == WINDOW:
+        if model_config.classes != len(CLASSES):
+            raise ValueError("Whole-cycle training requires washer, dryer and dishwasher classes.")
+        if config.max_shift:
+            raise ValueError("Whole-cycle training requires fixed idle margins and zero shift.")
+        watts, labels, valid, durations, cycle_info = load_cycles(windows_path)
+        mask = torch.from_numpy(valid[:, None, :])
+        duration_tensor = torch.from_numpy(durations.astype(np.float32)) / WINDOW
+        readings = watts[:, 0][valid]
+    else:
+        watts, labels = load_training_windows(windows_path)
+        readings = watts
     if config.max_shift >= watts.shape[-1]:
         raise ValueError("Max shift must be smaller than the window length.")
-    mean = float(watts.mean(dtype=np.float64))
-    scale = float(watts.std(dtype=np.float64))
+    mean = float(readings.mean(dtype=np.float64))
+    scale = float(readings.std(dtype=np.float64))
     if scale <= 0:
         raise ValueError("Training windows must contain variation in power.")
     windows = torch.from_numpy(watts)
     windows = (windows - mean) / scale
+    if cycle_info is not None:
+        windows.masked_fill_(~mask, 0)
     targets = torch.from_numpy(labels)
 
     torch.manual_seed(config.seed)
@@ -102,9 +117,20 @@ def train(
                 real = F.max_pool1d(real.to(device), factor)
                 batch_labels = targets[indexes].to(device)
                 noise_shape = (len(indexes), model_config.latent_size)
-                with torch.no_grad():
+                support = None
+                if cycle_info is not None:
+                    support = F.max_pool1d(mask[indexes].to(device, dtype=real.dtype), factor)
+                    batch_duration = duration_tensor[indexes].to(device)
+
+                def generate():
                     latent = torch.randn(noise_shape, device=device)
-                    fake = generator(latent, batch_labels, stage, alpha)
+                    if support is not None:
+                        latent[:, 0] = batch_duration
+                    wave = generator(latent, batch_labels, stage, alpha)
+                    return wave if support is None else wave * support
+
+                with torch.no_grad():
+                    fake = generate()
 
                 critic_opt.zero_grad(set_to_none=True)
                 loss_d = critic_loss(critic, real, fake, batch_labels, stage, alpha)
@@ -116,8 +142,7 @@ def train(
                 if critic_updates % config.critic_steps == 0 or end_of_stage:
                     critic.requires_grad_(False)
                     generator_opt.zero_grad(set_to_none=True)
-                    latent = torch.randn(noise_shape, device=device)
-                    generated = generator(latent, batch_labels, stage, alpha)
+                    generated = generate()
                     loss_g = -critic(generated, batch_labels, stage, alpha).mean()
                     loss_g.backward()
                     generator_opt.step()
@@ -142,5 +167,7 @@ def train(
         "scale_watts": scale,
         "generator": generator.state_dict(),
     }
+    if cycle_info is not None:
+        payload.update(format_version=2, cycles=cycle_info)
     with atomic_output(checkpoint) as pending:
         torch.save(payload, pending)
