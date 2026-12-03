@@ -8,3 +8,7 @@ dist/
 
 # Local experiment data, checkpoints, and logs
 /experiments/
+
+# Released reviewer waveform bank and its documented replay path
+!/waveform_banks/revised-7.npz
+!/for_reviewers/inputs/banks/revised-7.npz

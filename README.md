@@ -34,10 +34,10 @@ The default training schedule is 2,000 epochs at each of six resolutions, includ
 
 The exported NPZ contains `watts` as float32 with shape `(N, 1, 2176)`, `labels` as int64 and `sample_ids` as unique Unicode strings, both of shape `(N,)`. The exporter converts the normalized predictions back to watts and clips negative readings at zero. Use `--min-active-wh` for optional rejection of windows with insufficient energy above their mean plus half a standard deviation. Choose this threshold for the sampling rate and appliances in the training data.
 
-Install the household dependencies with `python -m pip install -e ".[household]"`. Then run TraceGAN HLST using an absolute path to the exported bank. For NILMTK-compatible HDF5 output, install the `nilmtk-export` extra alongside `household` and pass `--hdf5`.
+Install the household dependencies with `python -m pip install -e ".[household]"`. From the repository root, run the example below with the included [reviewer waveform bank](waveform_banks/revised-7.npz). This is the seed-7 shared refiner bank used in the reviewer replays. It can also be loaded from its original reviewer path. HLST can schedule these waveforms directly on CPU. For NILMTK-compatible HDF5 output, install the `nilmtk-export` extra alongside `household` and pass `--hdf5`.
 
 ```sh
-python -m synth_gen_tool.household --feeling-lucky --waveforms /path/to/hlst-waveforms.npz \
+python -m synth_gen_tool.household --feeling-lucky --waveforms waveform_banks/revised-7.npz \
   --appliances 'fridge;washer;dryer;dishwasher' --start 2020-02-03T00:00:00 \
   --duration-seconds 86400 --step-seconds 60 --seed 7 --output smoke-house.csv
 ```
