@@ -53,7 +53,16 @@ def export(
         targets = info.get("median_cycle_wh")
         levels = info.get("standby_watts")
         dryer_targets = None
-        if short_high_power_dryer and cycle_training_data is None:
+        if short_high_power_dryer and info.get("dryer_profile_targets") is not None:
+            dryer_targets = []
+            for duration, power in info["dryer_profile_targets"]:
+                if (not isinstance(duration, int) or not 0 < duration <= WINDOW - 608
+                        or not math.isfinite(power) or power < 0):
+                    raise ValueError("Invalid embedded dryer profile target.")
+                dryer_targets.append((duration, power))
+            if not dryer_targets:
+                raise ValueError("Empty embedded dryer profile.")
+        if short_high_power_dryer and cycle_training_data is None and dryer_targets is None:
             raise ValueError("Dryer profile requires --cycle-training-data.")
         if cycle_training_data is not None:
             watts, labels, _, durations, calibration = load_cycles(cycle_training_data)
@@ -64,7 +73,10 @@ def export(
             if calibrate_cycle_energy and targets is not None and not np.array_equal(targets, calibration["median_cycle_wh"]):
                 raise ValueError("Checkpoint energy targets disagree with verified training data.")
             if short_high_power_dryer:
-                dryer_targets = dryer_profile_targets(watts, labels, durations)
+                computed = dryer_profile_targets(watts, labels, durations)
+                if dryer_targets is not None and not np.array_equal(dryer_targets, computed):
+                    raise ValueError("Checkpoint dryer targets disagree with verified training data.")
+                dryer_targets = computed
             targets = calibration["median_cycle_wh"]
             levels = calibration["standby_watts"]
         if levels is None:
