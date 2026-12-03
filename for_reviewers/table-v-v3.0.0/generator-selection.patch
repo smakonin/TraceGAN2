@@ -1,0 +1,23 @@
+--- a/study.py
++++ b/study.py
+@@ -56,9 +56,9 @@
+     verify_inputs()
+     for seed in seeds:
+         dest=work/f"scenario-{seed}.csv"
+-        args=[sys.executable,"-I","-c","import sys;sys.path.insert(0,sys.argv.pop(1));from synth_gen_tool.household import main;main()",frozen,
++        args=[sys.executable,"-I","-c","import sys;sys.path.insert(0,sys.argv.pop(1));from synth_gen_tool.household import main;main()",Path(os.environ["FINAL_SOURCE"]),
+               "--waveforms",Path(spec["bank"]).resolve(),"--profile",Path(spec["profile"]).resolve(),"--feeling-lucky","--appliances","fridge;washer;dryer;dishwasher","--seed",str(seed),"--duration-seconds",str(21*86400),"--start","2024-06-01T00:00:00","--utc-offset","-7","--step-seconds","60","--output",dest]
+-        subprocess.run(args,cwd=frozen,check=True,stdout=subprocess.DEVNULL)
++        subprocess.run(args,cwd=os.environ["FINAL_SOURCE"],check=True,stdout=subprocess.DEVNULL)
+     for length in [5,15]:
+         x,y,ids=inputs(length,"train")
+         np.save(work/f"base-{length}.npy",ids)
+@@ -71,7 +71,7 @@
+     package_files=[paper/n for n in ["scoring-protocol.json","source-members.csv","test-cases.csv","audit_smartnial.py","study.py","prepare_inputs.py","enertalk-development-inputs.json","enertalk-members.json","profile.json","implementation.json"]]+list((paper/"masks").glob("*.csv"))
+     hashes={"output/"+str(p.relative_to(out)):digest(p) for p in output_files}
+     hashes.update({"package/"+str(p.relative_to(paper)):digest(p) for p in package_files})
+-    freeze=dict(protocol=protocol,source_sha256=hashes,K={str(l):len(inputs(l,"train")[0]) for l in [5,15]},training="All contiguous valid labelled contexts, stride 1. Base-only z scores, per-feature ridge or scalar DAE. Ridge alpha 1, nonnegative predictions. DAE 15-min topology, full-sequence MSE, Adam lr .001 batch 128, 400 updates per arm with replacement, paired initialization. Choose lowest centre-output clipped MAE on fixed real validation every 50 updates. Resample K real windows with replacement uniformly, synthetic K without replacement uniformly. No prevalence matching. Seed-specific 21-day guide-free RC1 scenario with four channels.",versions={"numpy":np.__version__,"torch":str(torch.__version__),"pandas":pd.__version__})
++    freeze=dict(protocol=protocol,source_sha256=hashes,K={str(l):len(inputs(l,"train")[0]) for l in [5,15]},training="All contiguous valid labelled contexts, stride 1. Base-only z scores, per-feature ridge or scalar DAE. Ridge alpha 1, nonnegative predictions. DAE 15-min topology, full-sequence MSE, Adam lr .001 batch 128, 400 updates per arm with replacement, paired initialization. Choose lowest centre-output clipped MAE on fixed real validation every 50 updates. Resample K real windows with replacement uniformly, synthetic K without replacement uniformly. No prevalence matching. Seed-specific 21-day guide-free v3.0.0 scenario with four channels.",versions={"numpy":np.__version__,"torch":str(torch.__version__),"pandas":pd.__version__})
+     (work/"training-freeze.json").write_text(json.dumps(freeze,indent=2))
+ def test_data():
+     mod=importlib.util.spec_from_file_location("cohort",paper/"audit_smartnial.py")

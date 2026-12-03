@@ -82,3 +82,7 @@ The manuscript’s scored-minute counts come from the `dae_fridge` column in [te
 ## Locate the evidence
 
 [Fresh Figure 3 receipt](verification/fig3-fresh-replay.json) · [Verified Table I replay](table-i/evidence/verified-replay.json) · [Verified Table V replay](table-v/evidence/reviewer-replay.json) · [Combined package check](verification/combined-run.json)
+
+## Table V with HLST v3.0.0
+
+Across three held-out SmartNIALMeter homes, HLST augmentation reduced refrigerator mean absolute error (MAE) by 56.06% relative to equal-count real-data resampling (107.28 W to 47.14 W). The always-off predictor had lower MAE than either arm at 16.46 W. Both versions gave the same per-home scores. [Replay evidence and checksums](table-v-v3.0.0/)
