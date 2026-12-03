@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generate your first day | TraceGAN HLST</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">TraceGAN HLST</a> / Documentation</header><div class="layout"><nav aria-label="User guide"><a href="index.html">TraceGAN HLST guide</a><a href="quickstart.html" aria-current="page">Generate your first day</a><a href="tracegan2.html">TraceGAN2 walkthrough</a><a href="inputs.html">Meter and weather inputs</a><a href="replay.html">JSON replay and variants</a><a href="parameters.html">Input parameter reference</a><a href="models.html">Appliance and weather models</a><a href="outputs.html">Output formats and energy checks</a><a href="validation.html">Validation and interpretation</a><a href="https://github.com/smakonin/TraceGAN2">TraceGAN2 on GitHub</a></nav><main>
-<h1>Generate your first day</h1>
+<h1>Generate your first day</h1><p><a href="https://github.com/smakonin/TraceGAN2/releases/tag/v3.0.0">HLST v3.0.0 release downloads</a> include the wheel, source archive, and SHA-256 checksums. The reviewer waveform bank (<code>revised-7.npz</code>) is the default. Use <code>--waveforms</code> to select another bank.</p>
 <p>Open Terminal on macOS or Linux in the parent folder where you want the <code>TraceGAN2</code> checkout. You need Git, access to the repository, and Python available as <code>python3.12</code>.</p>
 <h2 id="replay">Set up, generate, and replay</h2>
 <p>Copy and paste the entire block into Terminal. It uses the <a href="examples/solar-heating.json" download>bundled heating and solar recipe</a>, which runs without appliance weights.</p>
 <pre><code>(
   set -e
-  git clone https://github.com/smakonin/TraceGAN2.git
+  git clone --branch v3.0.0 --depth 1 https://github.com/smakonin/TraceGAN2.git
   cd TraceGAN2
   python3.12 -m venv .venv
   source .venv/bin/activate
@@ -31,13 +31,13 @@
 <p>HLST reads the exported appliance waveforms directly on CPU. A model checkpoint is needed only to export new waveforms from a trained model. Both banks are in the <a href="https://github.com/smakonin/TraceGAN2/tree/main/waveform_banks">waveform_banks directory</a>.</p>
 <h3>Set up a fresh clone</h3>
 <p>Run these commands in a terminal with Git and Python 3.12. Keep the environment active and run either example from the repository root.</p>
-<pre><code>git clone https://github.com/smakonin/TraceGAN2.git
+<pre><code>git clone --branch v3.0.0 --depth 1 https://github.com/smakonin/TraceGAN2.git
 cd TraceGAN2
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[household]"</code></pre>
 <h3>Reviewer bank · one day</h3><p><a href="https://github.com/smakonin/TraceGAN2/blob/main/waveform_banks/revised-7.npz">revised-7.npz</a></p><p>Schedule the fridge, washer, dryer, and dishwasher. The run writes 1,440 one-minute readings to <code>smoke-house.csv</code>.</p>
-<pre><code>python -m synth_gen_tool.household --feeling-lucky --waveforms waveform_banks/revised-7.npz \
+<pre><code>python -m synth_gen_tool.household --feeling-lucky \
   --appliances &#x27;fridge;washer;dryer;dishwasher&#x27; --start 2020-02-03T00:00:00 \
   --duration-seconds 86400 --step-seconds 60 --seed 7 --output smoke-house.csv</code></pre>
 <h3>New GAN whole-cycle bank · one week</h3><p><a href="https://github.com/smakonin/TraceGAN2/blob/main/waveform_banks/new-gan-whole-cycle-standard-energy-seed7.npz">new-gan-whole-cycle-standard-energy-seed7.npz</a></p><p>Use the standard energy-calibrated seed-7 bank with 128 variable-length cycles each for washer, dryer, and dishwasher. The run writes 604,800 one-second readings to <code>whole-cycle-week.csv</code> and scheduled events to <code>whole-cycle-week.events.csv</code>.</p>
