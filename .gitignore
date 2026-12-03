@@ -12,3 +12,4 @@ dist/
 # Released reviewer waveform bank and its documented replay path
 !/waveform_banks/revised-7.npz
 !/for_reviewers/inputs/banks/revised-7.npz
+!/waveform_banks/new-gan-whole-cycle-standard-energy-seed7.npz

@@ -59,6 +59,14 @@ The tests check progressive fade endpoints, the adaptive gradient penalty, and r
 
 ### Four-hour whole-cycle mode
 
+To run HLST directly with the [standard seed-7 whole-cycle bank](waveform_banks/new-gan-whole-cycle-standard-energy-seed7.npz), install the household dependencies above and run this command from the repository root. The bank contains 128 variable-length 1 Hz waveforms per appliance for the washer, dryer, and dishwasher. It uses training-only energy calibration and standard dryer duration sampling. The short, high-power dryer profile remains an optional export setting.
+
+```sh
+python -m synth_gen_tool.household --feeling-lucky --waveforms waveform_banks/new-gan-whole-cycle-standard-energy-seed7.npz \
+  --appliances 'washer;dryer;dishwasher' --duration-seconds 604800 --step-seconds 1 \
+  --seed 7 --event-ledger --output whole-cycle-week.csv
+```
+
 Use a frozen whole-cycle directory containing the manifest and its verified training archive.
 The following short CPU check uses two epochs per resolution. Training fits power
 normalization on valid training seconds and stores the empirical appliance-specific
