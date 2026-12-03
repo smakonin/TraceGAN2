@@ -14,7 +14,7 @@ CHANNELS = (*APPLIANCES, "heating", "pv", "cooling", "heat-pump", "wall-oven", "
 ALIASES = dict(zip(("frdg", "cwsh", "dryr", "dwsh"), APPLIANCES))
 ALIASES.update({"oven": "wall-oven", "wall oven": "wall-oven", "heat pump": "heat-pump", "refrigerator": "fridge", "washing machine": "washer",
                 "clothes washer": "washer", "clothes dryer": "dryer"})
-DEFAULT_BANK = Path("new-bank.npz")
+DEFAULT_BANK = Path(__file__).resolve().parent / "assets" / "revised-7.npz"
 
 
 def timestamps(frame):

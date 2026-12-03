@@ -1,6 +1,8 @@
-# TraceGAN Household Load Synthesis Tool
+# TraceGAN Household Load Synthesis Tool 3.0.0
 
 [TraceGAN HLST documentation](https://makonin.com/TraceGAN2/) · [Replay your first day](https://makonin.com/TraceGAN2/quickstart.html#replay) · [Reviewer replay](for_reviewers/)
+
+The wheel includes the reviewer waveform bank as its default. Install the wheel with the `household` extra for the generator. The source distribution also includes both waveform banks, the website examples, and the frozen reviewer replay bundle. Select a different bank with `--waveforms`.
 
 TraceGAN HLST schedules appliance waveforms in household scenarios and writes aggregate and appliance-level traces. TraceGAN2 implements the published TraceGAN method in PyTorch. Its class-conditional progressive Wasserstein GAN trains on prepared 1 Hz appliance windows and exports waveform banks for TraceGAN HLST. See the [documentation website source](docs/pages/index.html). The existing waveform bank was used as a file-format reference.
 
